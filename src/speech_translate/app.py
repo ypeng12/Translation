@@ -5,6 +5,7 @@ import numpy as np
 
 from .audio import normalize_audio
 from .config import LANGUAGES
+from .text import SentenceBuffer
 
 
 @dataclass
@@ -13,6 +14,7 @@ class Session:
     pending: np.ndarray = field(default_factory=lambda: np.empty(0, dtype=np.float32))
     rows: list = field(default_factory=list)
     settings: tuple | None = None
+    sentences: SentenceBuffer = field(default_factory=SentenceBuffer)
 
 
 def build_app(pipeline):
@@ -31,10 +33,16 @@ def build_app(pipeline):
         start = perf_counter()
         chunks = buffer.push(normalized, final=final)
         state.pending = buffer.pending
-        for chunk in chunks:
-            result = pipeline.segment(chunk, language, clean)
-            if result.english:
-                state.rows.append(result.to_dict())
+        if strategy == "punct":
+            results = []
+            for chunk in chunks:
+                results += pipeline.sentences(chunk, state.sentences, language, clean)
+            if final:
+                results += pipeline.sentences(np.empty(0, dtype=np.float32), state.sentences,
+                                              language, clean, final=True)
+        else:
+            results = [pipeline.segment(chunk, language, clean) for chunk in chunks]
+        state.rows.extend(r.to_dict() for r in results if r.english)
         english = "\n".join(r["english"] for r in state.rows)
         target = "\n".join(r["translation"] for r in state.rows)
         status = {"segments": len(state.rows), "pending_seconds": round(len(state.pending) / 16000, 2),
@@ -60,7 +68,7 @@ def build_app(pipeline):
                     "Local Whisper + text rules + OPUS-MT. First use downloads model weights.")
         with gr.Row():
             language = gr.Dropdown(choices=[(v, k) for k, v in LANGUAGES.items()], value="es", label="Target language")
-            strategy = gr.Radio(["pause", "fixed"], value="pause", label="Audio segmentation")
+            strategy = gr.Radio(["pause", "fixed", "punct"], value="pause", label="Audio segmentation")
             clean = gr.Checkbox(value=True, label="Apply text processing")
         with gr.Tab("Live microphone"):
             gr.Markdown("Choose settings before recording. Stop recording to translate the final fragment.")

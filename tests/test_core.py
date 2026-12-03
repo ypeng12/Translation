@@ -36,6 +36,18 @@ def test_cleaning_preserves_meaning_and_names():
     assert clean.process("I don't have 2.5 dollars") == "I don't have 2.5 dollars."
 
 
+def test_informal_speech_and_spoken_numbers_are_normalized_conservatively():
+    clean = TextProcessor()
+    assert clean.process("we paid twenty five dollars") == "We paid 25 dollars."
+    assert clean.process("it was one hundred percent sure") == "It was 100% sure."
+    assert clean.process("three hundred and five people") == "305 people."
+    assert clean.process("i'm gonna go and i wanna see") == "I'm going to go and I want to see."
+    # Lone small numbers, ordinals and real contractions are left alone.
+    assert clean.process("one of the two") == "One of the two."
+    assert clean.process("the twenty first day") == "The twenty first day."
+    assert clean.process("I can't do twenty twenty") == "I can't do twenty twenty."
+
+
 def test_pcm_stereo_resampling_and_invalid_audio():
     audio = np.full((48000, 2), 16384, dtype=np.int16)
     normalized = normalize_audio(audio, 48000)
@@ -254,3 +266,37 @@ def test_evaluation_uses_same_asr_for_both_variants(tmp_path):
     assert report["samples"][0]["raw_english"] == "um i i can't go"
     assert report["languages"]["es"]["rtf"] >= 0
     json.dumps(report)
+
+
+def test_punctuation_strategy_translates_whole_sentences_across_audio_chunks():
+    class SentenceModels(FakeModels):
+        def __init__(self):
+            self.texts = iter(["I need", "help. Can you", "come"])
+
+        def transcribe(self, audio):
+            return next(self.texts)
+
+    pipeline = TranslationPipeline(SentenceModels())
+    from speech_translate.text import SentenceBuffer
+    buffer, chunk, results = SentenceBuffer(), np.ones(16000, dtype=np.float32), []
+    for _ in range(3):
+        results.append(pipeline.sentences(chunk, buffer, "es"))
+    results.append(pipeline.sentences(np.empty(0, dtype=np.float32), buffer, "es", final=True))
+    # "I need" waits for its sentence end; the unfinished tail waits for the final flush.
+    assert [[r.english for r in group] for group in results] == [
+        [], ["I need help."], [], ["Can you come."]]
+    assert results[1][0].translation == "es:I need help."
+    assert results[1][0].audio_seconds == 1.0
+
+
+def test_punctuation_strategy_on_recordings_splits_sentences_and_rejects_unknown_names():
+    class OneChunkModels(FakeModels):
+        def transcribe(self, audio):
+            return "I need help. Can you come"
+
+    pipeline = TranslationPipeline(OneChunkModels())
+    samples = np.ones(16000, dtype=np.float32)
+    results = pipeline.audio(samples, 16000, "es", strategy="punct")
+    assert [r.english for r in results] == ["I need help.", "Can you come."]
+    with pytest.raises(ValueError):
+        pipeline.audio(samples, 16000, "es", strategy="sentence")

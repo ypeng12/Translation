@@ -36,6 +36,16 @@ def test_website_health_and_text_api():
         assert api.post("/api/translate/text", json={"text": "hi", "language": "xx"}).status_code == 400
 
 
+def test_segments_api_translates_existing_captions_into_another_language():
+    with client() as api:
+        response = api.post("/api/translate/segments",
+                            json={"texts": ["Hello.", "Goodbye."], "language": "de"})
+        assert response.json() == {"translations": ["de:Hello.", "de:Goodbye."], "language": "de"}
+        assert api.post("/api/translate/segments", json={"texts": ["Hi"], "language": "xx"}).status_code == 400
+        assert api.post("/api/translate/segments", json={"texts": [], "language": "fr"}).status_code == 422
+        assert api.post("/api/translate/segments", json={"texts": [""], "language": "fr"}).status_code == 422
+
+
 def test_audio_api_validates_files_and_preserves_segments():
     wav = io.BytesIO()
     sf.write(wav, np.ones(16000) * .1, 16000, format="WAV")
@@ -79,6 +89,26 @@ def test_websocket_flushes_final_fragment_once():
         assert segment["translation"] == "es:Hello."
         assert segment["audio_seconds"] == .1
         assert ws.receive_json()["type"] == "done"
+
+
+def test_websocket_sentence_strategy_holds_text_until_stop_and_rejects_unknown():
+    class Fragment(DemoModels):
+        def transcribe(self, audio):
+            return "I need help"
+
+    api_client = TestClient(create_app(TranslationPipeline(Fragment())))
+    with api_client as api, api.websocket_connect("/api/live") as ws:
+        ws.send_json({"language": "es", "sample_rate": 16000, "strategy": "punct"})
+        assert ws.receive_json()["type"] == "ready"
+        ws.send_bytes((np.ones(1600, dtype="<f4") * .1).tobytes())
+        assert ws.receive_json()["type"] == "ack"
+        ws.send_json({"type": "stop"})
+        segment = ws.receive_json()
+        assert segment["english"] == "I need help."
+        assert ws.receive_json()["type"] == "done"
+    with client() as api, api.websocket_connect("/api/live") as ws:
+        ws.send_json({"strategy": "bogus"})
+        assert ws.receive_json()["type"] == "error"
 
 
 def test_websocket_preserves_non_native_microphone_rate_through_final_flush():

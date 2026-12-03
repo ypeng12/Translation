@@ -20,6 +20,10 @@ live-translate web
 
 Open the [local website](http://127.0.0.1:8000/), select a language, and click **Translate sample**. Expand **Read the reference transcript** to check the English words against the recording. For live captions, click **Record microphone**, then **Stop and finish captions** to translate the remaining audio. Browser microphone access requires localhost or HTTPS.
 
+### Switching the target language
+
+Captions already on screen are re-translated when you change the **Translate into** menu. The English is not recognized again; the existing English segments go to `POST /api/translate/segments` and the translation column and the download update together. If the request fails, the previous translation and language stay. The menu is locked during a live recording and works again once it finishes.
+
 ### When a spoken word comes out wrong
 
 1. **Check what the microphone picked up.** Use **Speech** in a noisy room or **Original** with a clean external mic. These choices request different browser processing settings. Watch the input meter as you speak. A peak warning means the signal is approaching digital clipping.
@@ -45,11 +49,11 @@ Automatic device selection uses CUDA when available and otherwise uses the CPU. 
 | --- | --- |
 | Prepare audio | Convert to 16 kHz mono. Silero voice activity detection (VAD) finds speech and skips silent input. |
 | Transcribe | Whisper `openai/whisper-base.en` produces an English transcript for each segment. |
-| Clean up English | Optional rules remove selected fillers and accidental repetitions, tidy punctuation and capitalization, and apply glossary aliases. The API also returns the raw transcript for comparison. |
+| Clean up English | Optional rules remove selected fillers and accidental repetitions, tidy punctuation and capitalization, expand informal reductions (“gonna”, “wanna”), turn spoken compound numbers into digits (“twenty five” → 25, “one hundred percent” → 100%), and apply glossary aliases. Lone small numbers, ordinals and real contractions are left alone. The API also returns the raw transcript for comparison. |
 | Translate | A separate Helsinki-NLP OPUS-MT model handles each language pair. |
 | Display | The website pairs each English segment with its translation. Microphone captions appear as each segment finishes. |
 
-Uploads and live speech use different windows. With **Natural pauses**, a recording up to 25 seconds stays together after a speech check. Keeping the full recording gives Whisper context around quiet words and sentence boundaries. Longer uploads split at pauses into windows of up to 25 seconds. Microphone input uses a 0.6-second pause threshold and an eight-second maximum window. **Fixed duration** also uses an eight-second cap. Loading Silero preserves the CPU thread budget available to Whisper and OPUS-MT.
+Uploads and live speech use different windows. With **Natural pauses**, a recording up to 25 seconds stays together after a speech check. Keeping the full recording gives Whisper context around quiet words and sentence boundaries. Longer uploads split at pauses into windows of up to 25 seconds. Microphone input uses a 0.6-second pause threshold and an eight-second maximum window. **Fixed duration** also uses an eight-second cap. **Sentence ends** (`--strategy punct`) cuts audio at pauses like Natural pauses, but holds the transcript until Whisper's punctuation marks a sentence end, then translates whole sentences. It trades extra delay for fewer split sentences and has not been benchmarked yet. Loading Silero preserves the CPU thread budget available to Whisper and OPUS-MT.
 
 The model adapters, segmentation logic, cleanup rules and pipeline can be used independently of the website. [Model adapters](src/speech_translate/models.py) · [Audio segmentation](src/speech_translate/audio.py) · [Text rules](src/speech_translate/text.py) · [Pipeline](src/speech_translate/pipeline.py)
 
@@ -65,7 +69,8 @@ The included frontend uses plain HTML, CSS, JavaScript and a browser AudioWorkle
 | --- | --- |
 | `GET /api/health` | Returns service status, supported languages and whether the recognizer has loaded. |
 | `POST /api/translate/text` | Accepts JSON with `text`, `language` and `clean`. Returns English text and its translation. |
-| `POST /api/translate/audio` | Accepts multipart fields `audio`, `language`, `strategy` and `clean`. Returns both captions and per-segment details and timings. The website accepts WAV or FLAC up to 32 MiB and 120 seconds. |
+| `POST /api/translate/segments` | Accepts JSON with `texts` (1 to 500 English captions) and `language`. Returns `translations` in the same order. |
+| `POST /api/translate/audio` | Accepts multipart fields `audio`, `language`, `strategy` (`pause`, `fixed` or `punct`) and `clean`. Returns both captions and per-segment details and timings. The website accepts WAV or FLAC up to 32 MiB and 120 seconds. |
 | `WS /api/live` | Accepts session settings followed by mono PCM audio frames. Streams caption segments and acknowledges each frame. |
 
 Try the local audio endpoint using the sample included with the website.
@@ -111,11 +116,25 @@ live-translate evaluate data/test.jsonl --languages es --comet
 
 The evaluator translates the human English transcript, the raw recognized English and the cleaned recognized English with the same translation model. It scores all three against the same human translation with chrF++ and BLEU. The project target is a cleaned-speech chrF++ score of at least 80% of the score from human English input. The updated pipeline retained 98.98% for Spanish, 95.23% for French and 93.55% for German on the four held-out recordings. These percentages measure relative translation scores.
 
+### Reports, error analysis and the human check
+
+```bash
+live-translate report outputs/evaluation.json --output outputs/report.md      # accuracy, speed, error-analysis tables
+live-translate rating-sheet outputs/evaluation.json --per-language 20           # CSV for fluency/adequacy 1-5
+live-translate rating-summary outputs/human-rating.csv                          # averages vs the target of 4
+```
+
+`report` puts gold-text, raw-ASR and cleaned-ASR scores side by side with the accuracy ratio, COMET when it was run, real-time factor, time per step with the bottleneck, and ASR errors that touch names, numbers or negations. Evaluation files made before this change lack the human English transcript, so re-run `evaluate` to get the error analysis. Human ratings must be entered by people; the tool only prepares and averages them.
+
+### Larger-sample results against the proposal
+
+On 40 FLEURS test recordings (375 s) with natural pauses: chrF++ accuracy ratio 93.3% / 89.3% / 91.8% (es / fr / de, target ≥ 80%, met), English WER 9.5% (target ≤ 10%, met narrowly), real-time factor about 0.07 on an Apple Silicon CPU (target < 1.0, met), and COMET 0.77–0.79 (target ≥ 0.80, **not met**; translating perfect English scores 0.84–0.86). Sentence-end chunking matches natural pauses; fixed windows are worse. Cleanup shows no gain on read speech, only on injected synthetic disfluencies. LLM-entered fluency/adequacy ratings average 3.3–3.9 out of 5 (target 4); real human ratings are not yet collected. [Full results](benchmarks/README.md#proposal-checks-on-a-larger-sample-40-utterances-comet-strategies)
+
 ### Next evaluation priorities
 
 1. Expand the held-out set across speakers, recording lengths, names and numbers. Repeat timing runs and report WER, chrF++ and processing time per language before changing the default recognizer.
 2. Measure the delay from the end of speech to the on-screen caption in a real browser. Prioritize the final caption, which took longer in the microphone replay.
-3. Evaluate the proposal's COMET target of 0.80 and mean human rating of 4/5 on the expanded set. Punctuation-based buffering and alternative translation models also remain experiments. [Project proposal](641%20.pdf)
+3. Reach the proposal's absolute COMET target of 0.80 (currently 0.77–0.79 on 40 recordings; see [benchmarks](benchmarks/README.md)), replace the LLM-entered ratings in [human-rating.csv](benchmarks/human-rating.csv) (means 3.3–3.9, target 4 of 5) with real human ratings, and test cleanup on real spontaneous speech. Alternative translation models remain an experiment. [Project proposal](641%20.pdf)
 
 ### Streaming, LLMs and the KV cache
 

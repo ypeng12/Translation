@@ -3,6 +3,7 @@ from pathlib import Path
 from time import perf_counter
 
 from .config import validate_language
+from .pipeline import STRATEGIES
 
 
 def read_manifest(path):
@@ -40,6 +41,8 @@ def accuracy_ratio(pipeline_score, text_score):
 
 
 def evaluate(pipeline, records, languages, strategy="pause", comet=False):
+    if strategy not in STRATEGIES:
+        raise ValueError("Strategy must be pause, fixed or punct")
     import soundfile as sf
     from jiwer import wer
     from sacrebleu.metrics import BLEU, CHRF
@@ -85,6 +88,7 @@ def evaluate(pipeline, records, languages, strategy="pause", comet=False):
             text_time += sum(r.processing_seconds for r in results)
             mt_time += sum(r.translation_seconds for r in results)
             report["samples"].append({"id": row["id"], "language": language,
+                                      "reference_english": row["english"],
                                       "raw_english": raw_text, "english": cleaned,
                                       "raw_translation": raw_translation,
                                       "translation": processed_translation,
@@ -101,7 +105,7 @@ def evaluate(pipeline, records, languages, strategy="pause", comet=False):
                 examples = [{"src": src, "mt": mt, "ref": ref}
                             for src, mt, ref in zip(english, hypotheses, references)]
                 scores[name]["comet"] = float(comet_model.predict(
-                    examples, batch_size=8, gpus=0).system_score)
+                    examples, batch_size=8, gpus=0, num_workers=2).system_score)
         ratio = accuracy_ratio(scores["processed"]["chrf_pp"], scores["gold_text"]["chrf_pp"])
         # Case/punctuation-normalized WER, explicitly identified in the report.
         import re
