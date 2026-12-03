@@ -5,7 +5,6 @@ __pycache__/
 .ruff_cache/
 .cache/
 tmp/
-outputs/
 data/*.jsonl
 !data/example.jsonl
 .env

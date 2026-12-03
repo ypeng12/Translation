@@ -3,6 +3,7 @@ import asyncio
 import io
 import json
 from pathlib import Path
+from typing import Annotated
 
 import numpy as np
 from fastapi import (
@@ -20,6 +21,8 @@ from pydantic import BaseModel, Field
 
 from .audio import StreamingResampler
 from .config import LANGUAGES, validate_language
+from .pipeline import STRATEGIES
+from .text import SentenceBuffer
 
 WEB = Path(__file__).parent / "web"
 MAX_UPLOAD = 32 * 1024 * 1024
@@ -45,6 +48,12 @@ class TextRequest(BaseModel):
     text: str = Field(min_length=1, max_length=2000)
     language: str = "es"
     clean: bool = True
+
+
+class SegmentsRequest(BaseModel):
+    """English captions that are already on screen, to translate into another language."""
+    texts: list[Annotated[str, Field(min_length=1, max_length=2000)]] = Field(min_length=1, max_length=500)
+    language: str = "es"
 
 
 def create_app(pipeline):
@@ -76,13 +85,25 @@ def create_app(pipeline):
         except ValueError as error:
             raise HTTPException(400, str(error)) from error
 
+    @app.post("/api/translate/segments")
+    async def translate_segments(request: SegmentsRequest):
+        try:
+            validate_language(request.language)
+
+            def translate_all():
+                return [pipeline.models.translate(text, request.language) for text in request.texts]
+
+            return {"translations": await infer(translate_all), "language": request.language}
+        except ValueError as error:
+            raise HTTPException(400, str(error)) from error
+
     @app.post("/api/translate/audio")
     async def translate_audio(audio: UploadFile = File(...), language: str = Form("es"),
                               strategy: str = Form("pause"), clean: bool = Form(True)):
         try:
             validate_language(language)
-            if strategy not in {"pause", "fixed"}:
-                raise ValueError("Strategy must be pause or fixed")
+            if strategy not in STRATEGIES:
+                raise ValueError("Strategy must be pause, fixed or punct")
             content = await audio.read(MAX_UPLOAD + 1)
             if len(content) > MAX_UPLOAD:
                 raise HTTPException(413, "Audio file exceeds 32 MB")
@@ -115,16 +136,27 @@ def create_app(pipeline):
             if type(rate) is not int or rate not in {8000, 16000, 22050, 24000, 32000, 44100, 48000, 96000}:
                 raise ValueError("Unsupported sample rate")
             strategy = settings.get("strategy", "pause")
+            if strategy not in STRATEGIES:
+                raise ValueError("Strategy must be pause, fixed or punct")
             clean = settings.get("clean", True)
             if not isinstance(clean, bool):
                 raise TypeError("clean must be a boolean")
             buffer = pipeline.buffer(strategy)
+            sentence_buffer = SentenceBuffer() if strategy == "punct" else None
             resampler = StreamingResampler(rate, pipeline.config.sample_rate)
             await socket.send_json({"type": "ready"})
 
             def consume(data, final):
                 chunks = buffer.push(resampler.push(data, final=final), final=final)
-                return [pipeline.segment(chunk, language, clean).to_dict() for chunk in chunks]
+                if sentence_buffer is None:
+                    return [pipeline.segment(chunk, language, clean).to_dict() for chunk in chunks]
+                results = []
+                for chunk in chunks:
+                    results += pipeline.sentences(chunk, sentence_buffer, language, clean)
+                if final:
+                    results += pipeline.sentences(np.empty(0, dtype=np.float32), sentence_buffer,
+                                                  language, clean, final=True)
+                return [r.to_dict() for r in results]
 
             while True:
                 message = await asyncio.wait_for(socket.receive(), timeout=60)

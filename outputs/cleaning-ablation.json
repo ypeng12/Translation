@@ -1,0 +1,33 @@
+{
+  "note": "Synthetic disfluencies injected into recognized English; not real spontaneous speech.",
+  "seed": 641,
+  "languages": {
+    "es": {
+      "count": 40,
+      "chrf_pp": {
+        "clean_input": 48.05884112711189,
+        "disfluent_raw": 46.3537831704578,
+        "disfluent_cleaned": 48.05884112711189,
+        "cleaning_gain_chrf_pp": 1.7050579566540875
+      }
+    },
+    "fr": {
+      "count": 40,
+      "chrf_pp": {
+        "clean_input": 60.478121276861366,
+        "disfluent_raw": 56.3840489576786,
+        "disfluent_cleaned": 60.478121276861366,
+        "cleaning_gain_chrf_pp": 4.094072319182764
+      }
+    },
+    "de": {
+      "count": 40,
+      "chrf_pp": {
+        "clean_input": 55.55171623100874,
+        "disfluent_raw": 52.4069645746014,
+        "disfluent_cleaned": 55.55171623100874,
+        "cleaning_gain_chrf_pp": 3.144751656407337
+      }
+    }
+  }
+}

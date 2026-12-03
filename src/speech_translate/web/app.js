@@ -84,11 +84,53 @@ $('edit-caption').onclick = async () => {
     error('The caption editor could not open. Please try again.');
   }
 };
+function showLanguage(code) {
+  $('language').value = code;
+  $('target-code').textContent = code.toUpperCase();
+  $('target-name').textContent = languageNames[code] + ' translation';
+  $('translation').lang = code;
+}
+// Re-translate the English already on screen. Rows change only after every segment succeeds.
+async function retranslate(language, previous) {
+  const indices = rows.flatMap((row, index) => (row.english || '').trim() ? [index] : []);
+  lock(true); error('');
+  status(`Translating captions into ${languageNames[language]}…`);
+  try {
+    const response = await fetch('/api/translate/segments', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({texts: indices.map(index => rows[index].english), language}),
+    });
+    const result = await response.json().catch(() => null);
+    const translations = result?.translations;
+    if (!response.ok || !Array.isArray(translations) || translations.length !== indices.length ||
+        !translations.every(text => typeof text === 'string' && text.trim())) {
+      throw new Error(typeof result?.detail === 'string' ? result.detail
+        : 'The captions could not be translated. Your previous translation is unchanged.');
+    }
+    const children = $('translation').children;
+    indices.forEach((rowIndex, n) => {
+      rows[rowIndex].translation = translations[n];
+      if (children?.[rowIndex]) children[rowIndex].textContent = translations[n];
+    });
+    rows.forEach(row => { row.language = language; });
+    $('timing').textContent = '';
+    status(`Captions translated into ${languageNames[language]}`);
+  } catch (e) {
+    showLanguage(previous);
+    error(e.message);
+    status('Translation did not finish');
+  } finally {
+    lock(false);
+  }
+}
 $('language').onchange = () => {
-  $('target-code').textContent = $('language').value.toUpperCase();
-  $('target-name').textContent = languageNames[$('language').value] + ' translation';
-  $('translation').lang = $('language').value;
-  reset(true); status('Waiting for input');
+  const language = $('language').value;
+  const previous = rows[0]?.language || language;
+  showLanguage(language);
+  if (busy) return;
+  if (!rows.length) { status('Waiting for input'); return; }
+  if (previous === language) return;
+  return retranslate(language, previous);
 };
 $('clear').onclick = () => { reset(); status('Waiting for input'); };
 $('audio-file').onchange = () => {
@@ -243,7 +285,10 @@ $('record').onclick = async () => {
         captureForReview = new MicrophoneRecording(context.sampleRate);
         source.connect(recorder); recorder.connect(context.destination);
         $('stop').hidden = false; $('stop').disabled = false; $('record').hidden = true;
-        status($('strategy').value === 'pause' ? 'Listening · Captions update after a pause' : 'Listening · Captions update at each interval', true);
+        const mode = $('strategy').value;
+        status(mode === 'pause' ? 'Listening · Captions update after a pause'
+          : mode === 'punct' ? 'Listening · Captions update at the end of each sentence'
+          : 'Listening · Captions update at each interval', true);
       } else if (message.type === 'segment') add(message);
       else if (message.type === 'ack') { inFlight = false; pump(); }
       else if (message.type === 'error') { error(message.message); socket.close(); }
@@ -273,7 +318,7 @@ $('stop').onclick = finishRecording;
 $('download').onclick = () => {
   const text = rows.map((r,i) => `${i+1}\n${r.english}\n${r.translation}`).join('\n\n');
   const url = URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
-  const anchor = document.createElement('a'); anchor.href = url; anchor.download = 'bilingual-subtitles.txt'; anchor.click();
+  const anchor = document.createElement('a'); anchor.href = url; anchor.download = `bilingual-subtitles-${rows[0]?.language || $('language').value}.txt`; anchor.click();
   setTimeout(() => URL.revokeObjectURL(url),1000);
 };
 fetch('/api/health').then(r => { if (!r.ok) throw new Error(); }).catch(() => { error('The service is unavailable. Refresh the page to retry.'); });

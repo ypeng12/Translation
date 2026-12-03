@@ -22,15 +22,38 @@ def main():
     transcribe = sub.add_parser("transcribe")
     transcribe.add_argument("audio", type=Path)
     transcribe.add_argument("--language", choices=["es", "fr", "de"], default="es")
-    transcribe.add_argument("--strategy", choices=["pause", "fixed"], default="pause")
+    transcribe.add_argument("--strategy", choices=["pause", "fixed", "punct"], default="pause")
     transcribe.add_argument("--raw", action="store_true")
     evaluation = sub.add_parser("evaluate")
     evaluation.add_argument("manifest", type=Path)
     evaluation.add_argument("--languages", nargs="+", choices=["es", "fr", "de"], default=["es", "fr", "de"])
-    evaluation.add_argument("--strategy", choices=["pause", "fixed"], default="pause")
+    evaluation.add_argument("--strategy", choices=["pause", "fixed", "punct"], default="pause")
     evaluation.add_argument("--output", type=Path, default=Path("outputs/evaluation.json"))
     evaluation.add_argument("--comet", action="store_true")
+    report = sub.add_parser("report", help="Markdown tables and error analysis from evaluation JSON files")
+    report.add_argument("reports", nargs="+", type=Path, help="evaluation JSON files; the file stem labels each run")
+    report.add_argument("--output", type=Path)
+    rating = sub.add_parser("rating-sheet", help="CSV of sampled sentences for the human fluency/adequacy check")
+    rating.add_argument("report", type=Path)
+    rating.add_argument("--output", type=Path, default=Path("outputs/human-rating.csv"))
+    rating.add_argument("--per-language", type=int, default=20)
+    summary = sub.add_parser("rating-summary", help="Average the filled-in human rating CSV")
+    summary.add_argument("csv", type=Path)
     args = parser.parse_args()
+    if args.command in {"report", "rating-sheet", "rating-summary"}:
+        from . import reporting
+        if args.command == "report":
+            text = reporting.markdown_report({p.stem: json.loads(p.read_text()) for p in args.reports})
+            if args.output:
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.write_text(text)
+            print(text)
+        elif args.command == "rating-sheet":
+            rows = reporting.rating_sheet(json.loads(args.report.read_text()), args.output, args.per_language)
+            print(f"Wrote {len(rows)} sentences to {args.output}. Fill in fluency_1_5 and adequacy_1_5.")
+        else:
+            print(json.dumps(reporting.summarize_ratings(args.csv), indent=2))
+        return
     from .models import ModelStore
     from .pipeline import TranslationPipeline
     from .text import TextProcessor

@@ -75,3 +75,45 @@ PYTHONPATH=src python benchmarks/compare_capture.py tmp/fleurs-test/manifest.jso
 The script records the running Space revision and checks it again after the last clip. Supply `--revision REVISION` to require a particular deployment.
 
 On [Space revision d48ddd5](https://huggingface.co/spaces/Ypeng12/live-translate/tree/d48ddd525e67f233c9b8669d180b6dbc172a2db4), all four live sessions and all four reviews completed. English WER went from **5.26% live** (4 word errors / 76 reference words) to **6.58% after review** (5 / 76). Spanish chrF++ moved from **44.48 to 44.49**. Three recordings returned identical captions in both modes. The difference came from test ID 1980, whose reference includes “one-hundred percent”. Review recognized “100%” and live captions used “one. 100%”. The primary WER treats numerals and spelled-out words as different tokens. [Per-recording captions, references and aggregate scores](results/hosted-capture-review.json)
+
+## Proposal checks on a larger sample (40 utterances, COMET, strategies)
+
+The four-recording sets above are too small for the proposal's targets, so the test split was widened with a rule fixed before scoring ([prepare_fleurs_large.py](prepare_fleurs_large.py)): the first 40 distinct FLEURS test sentences in file order that have a 3–25 s recording and one consistent es/fr/de reference. This is 375.1 s of English speech. The four earlier held-out recordings are included; none come from the development set.
+
+```sh
+python benchmarks/prepare_fleurs_large.py tmp/fleurs-large --count 40
+for s in pause fixed punct; do live-translate evaluate tmp/fleurs-large/manifest.jsonl --strategy $s --comet --output outputs/large-$s.json; done
+live-translate report outputs/large-pause.json outputs/large-fixed.json outputs/large-punct.json
+```
+
+Whisper base.en, OPUS-MT, CPU, one warm pass per strategy. Full tables with BLEU, per-step times and per-recording ASR errors are in [large-report.md](results/large-report.md).
+
+| Natural pauses (default) | Spanish | French | German | Target |
+| --- | ---: | ---: | ---: | --- |
+| chrF++ gold text / speech pipeline | 51.49 / 48.06 | 67.74 / 60.48 | 60.54 / 55.55 | |
+| chrF++ accuracy ratio | 93.3% | 89.3% | 91.8% | ≥ 80% **met** |
+| COMET gold text / speech pipeline | 0.841 / 0.772 | 0.864 / 0.786 | 0.847 / 0.780 | |
+| COMET speech pipeline, absolute | 0.772 | 0.786 | 0.780 | ≥ 0.80 **not met** |
+| COMET ratio to gold text | 91.8% | 91.0% | 92.1% | |
+| English WER (project scoring) | 9.5% | 9.5% | 9.5% | ≤ 10% met, narrowly |
+| Real-time factor | 0.071 | 0.073 | 0.069 | < 1.0 **met** |
+
+Findings:
+
+- **The absolute COMET target of 0.80 is missed**, by 0.014 to 0.028. Even translating perfect English with OPUS-MT scores 0.84–0.86, so about half of the gap to 1.0 is the translation model. The ratio target is comfortably met. The earlier four-recording COMET run read 0.85–0.88 and overstated quality; 40 recordings is the better estimate.
+- **Segmentation.** Sentence ends (`punct`) and natural pauses are statistically indistinguishable here (chrF++ within 0.4, COMET within 0.005). Fixed 8-second windows are worse: COMET 0.72–0.74 and WER 11.1%. Sentence ends add delay without a measured quality gain, so natural pauses remain the default.
+- **Cleanup does nothing on this data.** FLEURS is read speech without fillers, so raw and cleaned chrF++ differ by 0.00 for pauses (−0.7 to +0.2 for fixed windows). The proposal's claim that processed text scores higher is therefore **not demonstrated on real speech**. [cleaning_ablation.py](cleaning_ablation.py) injects fillers and stutters into the recognized English as a controlled stand-in. Cleanup then recovers +1.71 (es), +4.09 (fr) and +3.14 (de) chrF++ and returns exactly to the clean-input score. Because the noise was generated to match the rules, this is an upper bound; the real benefit needs spontaneous speech. Results: [cleaning-ablation.json](results/cleaning-ablation.json).
+- **Speed.** Translation is the largest step in most runs (52–58% of compute) and Whisper the rest; cleanup is negligible (a few milliseconds). Timings come from an Apple Silicon Mac, which is why they are lower than the Intel i7 figures above.
+- **Error analysis.** 28 of 40 recordings had at least one word error. Names and foreign terms dominate (11 recordings; for example “shekhar” → “shikar”, “boda boda” → “bota bota”, “uppsala” → “of all the”). Numbers differ in 5 and negations in 2, but the number flag also fires on style differences such as “thirteen” → “13”, so treat it as an upper bound. The glossary mechanism targets exactly the name errors.
+
+## Fluency and adequacy check (LLM-rated, not human)
+
+[human-rating.csv](human-rating.csv) holds 20 sampled sentences per language (60 rows, seed 641, from the natural-pause run) with the source English, recognized English, translation, 1–5 fluency and adequacy scores, and notes. **The scores were entered by a large language model, not by bilingual human reviewers.** They are a rough proxy and the proposal's human check (mean of 4 or higher from human raters) is still open. LLM raters can be lenient or inconsistent, and the file name predates this note.
+
+| | Fluency | Adequacy | Mean (target ≥ 4) |
+| --- | ---: | ---: | ---: |
+| Spanish | 4.15 | 3.70 | 3.93 |
+| German | 3.45 | 3.60 | 3.53 |
+| French | 3.40 | 3.15 | 3.28 |
+
+None of the three languages reaches 4. Reproduce the averages with `live-translate rating-summary benchmarks/human-rating.csv`. To complete the proposal's check, have bilingual reviewers rate the same sheet.

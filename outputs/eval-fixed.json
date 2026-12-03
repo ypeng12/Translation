@@ -1,0 +1,461 @@
+{
+  "config": {
+    "asr": "openai/whisper-base.en",
+    "translation": {
+      "es": "Helsinki-NLP/opus-mt-en-es",
+      "fr": "Helsinki-NLP/opus-mt-en-fr",
+      "de": "Helsinki-NLP/opus-mt-en-de"
+    },
+    "device": "cpu",
+    "strategy": "fixed"
+  },
+  "languages": {
+    "es": {
+      "count": 4,
+      "scores": {
+        "gold_text": {
+          "chrf_pp": 44.94996292280207,
+          "bleu": 15.832249145020974
+        },
+        "raw_asr": {
+          "chrf_pp": 44.50698526254545,
+          "bleu": 15.541393073288567
+        },
+        "processed": {
+          "chrf_pp": 44.47519212449577,
+          "bleu": 15.548470428809136
+        }
+      },
+      "accuracy_ratio_chrf_pp": 0.9894377933276234,
+      "ratio_target_met": true,
+      "cleaning_delta_chrf_pp": -0.03179313804967876,
+      "wer_normalized": 0.05263157894736842,
+      "audio_seconds": 35.5,
+      "pipeline_seconds": 2.4303274169215,
+      "rtf": 0.06845992723722535,
+      "asr_seconds": 1.1058264169259928,
+      "processing_seconds": 0.0005540419369935989,
+      "translation_seconds": 1.1750945830135606,
+      "mean_utterance_compute_seconds": 0.607581854230375
+    },
+    "fr": {
+      "count": 4,
+      "scores": {
+        "gold_text": {
+          "chrf_pp": 59.797698953463794,
+          "bleu": 35.09626465977997
+        },
+        "raw_asr": {
+          "chrf_pp": 54.35508983949596,
+          "bleu": 26.957828095420755
+        },
+        "processed": {
+          "chrf_pp": 54.317330909979425,
+          "bleu": 26.946593869176795
+        }
+      },
+      "accuracy_ratio_chrf_pp": 0.9083515228947298,
+      "ratio_target_met": true,
+      "cleaning_delta_chrf_pp": -0.037758929516535034,
+      "wer_normalized": 0.05263157894736842,
+      "audio_seconds": 35.5,
+      "pipeline_seconds": 2.49233899905812,
+      "rtf": 0.07020673236783437,
+      "asr_seconds": 1.0874506250256673,
+      "processing_seconds": 0.00023312598932534456,
+      "translation_seconds": 1.2601328740129247,
+      "mean_utterance_compute_seconds": 0.62308474976453
+    },
+    "de": {
+      "count": 4,
+      "scores": {
+        "gold_text": {
+          "chrf_pp": 63.074472721830375,
+          "bleu": 32.70886959042786
+        },
+        "raw_asr": {
+          "chrf_pp": 58.87310223334944,
+          "bleu": 28.54715025176097
+        },
+        "processed": {
+          "chrf_pp": 58.87310223334944,
+          "bleu": 28.54715025176097
+        }
+      },
+      "accuracy_ratio_chrf_pp": 0.93339031929748,
+      "ratio_target_met": true,
+      "cleaning_delta_chrf_pp": 0.0,
+      "wer_normalized": 0.05263157894736842,
+      "audio_seconds": 35.5,
+      "pipeline_seconds": 2.3594584990642034,
+      "rtf": 0.06646361969194939,
+      "asr_seconds": 1.1019371660077013,
+      "processing_seconds": 0.00021712499437853694,
+      "translation_seconds": 1.1148434579954483,
+      "mean_utterance_compute_seconds": 0.5898646247660508
+    }
+  },
+  "samples": [
+    {
+      "id": "fleurs-test-1980",
+      "language": "es",
+      "reference_english": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with one-hundred percent certainty.",
+      "raw_english": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with one 100% certainty.",
+      "english": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with one. 100% certainty.",
+      "raw_translation": "Desafortunadamente, estudiar el flujo de tráfico es difícil porque el comportamiento del conductor no se puede predecir con uno 100% de certeza.",
+      "translation": "Desafortunadamente, estudiar el flujo de tráfico es difícil porque el comportamiento del conductor no se puede predecir con uno. 100% de certeza.",
+      "gold_text_translation": "Desafortunadamente, estudiar el flujo de tráfico es difícil porque el comportamiento del conductor no puede predecirse con un cien por ciento de certeza.",
+      "reference": "Lamentablemente, no es tarea sencilla estudiar el flujo del tráfico, ya que es no es posible hacer predicciones exactas sobre el comportamiento de los conductores.",
+      "audio_seconds": 12.64,
+      "pipeline_seconds": 0.730325999960769,
+      "segments": [
+        {
+          "raw_english": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with one",
+          "english": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with one.",
+          "translation": "Desafortunadamente, estudiar el flujo de tráfico es difícil porque el comportamiento del conductor no se puede predecir con uno.",
+          "language": "es",
+          "audio_seconds": 8.0,
+          "asr_seconds": 0.21694029099307954,
+          "processing_seconds": 0.00036508397897705436,
+          "translation_seconds": 0.2701450409949757,
+          "compute_seconds": 0.4874504159670323,
+          "rtf": 0.06093130199587904
+        },
+        {
+          "raw_english": "100% certainty.",
+          "english": "100% certainty.",
+          "translation": "100% de certeza.",
+          "language": "es",
+          "audio_seconds": 4.64,
+          "asr_seconds": 0.13219379197107628,
+          "processing_seconds": 2.8875016141682863e-05,
+          "translation_seconds": 0.0590570829808712,
+          "compute_seconds": 0.19127974996808916,
+          "rtf": 0.04122408404484681
+        }
+      ]
+    },
+    {
+      "id": "fleurs-test-1771",
+      "language": "es",
+      "reference_english": "Remember that even though music on the main stages may have finished, there may be sections of the festival that will keep playing music until late into the night.",
+      "raw_english": "Remember that even though music on the main stages may have finished, there may be sections of the festival that will keep playing music until late into the night.",
+      "english": "Remember that even though music on the main stages may have finished, there may be sections of the festival that will keep playing music until late into the night.",
+      "raw_translation": "Recuerde que aunque la música en los escenarios principales puede haber terminado, puede haber secciones del festival que seguirán tocando música hasta altas horas de la noche.",
+      "translation": "Recuerde que aunque la música en los escenarios principales puede haber terminado, puede haber secciones del festival que seguirán tocando música hasta altas horas de la noche.",
+      "gold_text_translation": "Recuerde que aunque la música en los escenarios principales puede haber terminado, puede haber secciones del festival que seguirán tocando música hasta altas horas de la noche.",
+      "reference": "Hay que tener en cuenta que, si bien las actuaciones musicales puede que hayan finalizado, en otras zonas del festival podrían continuar hasta altas horas de la madrugada.",
+      "audio_seconds": 8.94,
+      "pipeline_seconds": 0.6530359589960426,
+      "segments": [
+        {
+          "raw_english": "Remember that even though music on the main stages may have finished, there may be sections of the festival that will keep playing music until late into the night.",
+          "english": "Remember that even though music on the main stages may have finished, there may be sections of the festival that will keep playing music until late into the night.",
+          "translation": "Recuerde que aunque la música en los escenarios principales puede haber terminado, puede haber secciones del festival que seguirán tocando música hasta altas horas de la noche.",
+          "language": "es",
+          "audio_seconds": 8.0,
+          "asr_seconds": 0.3074048339622095,
+          "processing_seconds": 6.345799192786217e-05,
+          "translation_seconds": 0.3087946670129895,
+          "compute_seconds": 0.6162629589671269,
+          "rtf": 0.07703286987089086
+        }
+      ]
+    },
+    {
+      "id": "fleurs-test-1669",
+      "language": "es",
+      "reference_english": "Police superintendent Chandra Shekhar Solanki said the accused appeared in court with covered faces.",
+      "raw_english": "Police Superintendent Chandra Shikar Solanki said that accused appeared in court with covered faces.",
+      "english": "Police Superintendent Chandra Shikar Solanki said that accused appeared in court with covered faces.",
+      "raw_translation": "La Superintendente de Policía Chandra Shikar Solanki dijo que el acusado compareció ante el tribunal con rostros cubiertos.",
+      "translation": "La Superintendente de Policía Chandra Shikar Solanki dijo que el acusado compareció ante el tribunal con rostros cubiertos.",
+      "gold_text_translation": "La superintendente de policía Chandra Shekhar Solanki dijo que el acusado compareció ante el tribunal con las caras cubiertas.",
+      "reference": "Según manifestara el superintendente de la policía, Chandra Shekhar Solanki, los acusados se presentaron ante el tribunal con sus rostros cubiertos.",
+      "audio_seconds": 7.2,
+      "pipeline_seconds": 0.5619894579867832,
+      "segments": [
+        {
+          "raw_english": "Police Superintendent Chandra Shikar Solanki said that accused appeared in court with covered faces.",
+          "english": "Police Superintendent Chandra Shikar Solanki said that accused appeared in court with covered faces.",
+          "translation": "La Superintendente de Policía Chandra Shikar Solanki dijo que el acusado compareció ante el tribunal con rostros cubiertos.",
+          "language": "es",
+          "audio_seconds": 7.2,
+          "asr_seconds": 0.2229705830104649,
+          "processing_seconds": 4.858296597376466e-05,
+          "translation_seconds": 0.30898316705133766,
+          "compute_seconds": 0.5320023330277763,
+          "rtf": 0.07388921292052449
+        }
+      ]
+    },
+    {
+      "id": "fleurs-test-1949",
+      "language": "es",
+      "reference_english": "The term bug is used by entomologists in a formal sense for this group of insects.",
+      "raw_english": "The term bug is used by entomologists in a formal sense for this group of insects.",
+      "english": "The term bug is used by entomologists in a formal sense for this group of insects.",
+      "raw_translation": "El término bug es utilizado por los entomólogos en un sentido formal para este grupo de insectos.",
+      "translation": "El término bug es utilizado por los entomólogos en un sentido formal para este grupo de insectos.",
+      "gold_text_translation": "El término bug es utilizado por los entomólogos en un sentido formal para este grupo de insectos.",
+      "reference": "Los entomólogos emplean el término insecto parásito en un sentido formal para referirse a este grupo de artrópodos.",
+      "audio_seconds": 6.72,
+      "pipeline_seconds": 0.4849759999779053,
+      "segments": [
+        {
+          "raw_english": "The term bug is used by entomologists in a formal sense for this group of insects.",
+          "english": "The term bug is used by entomologists in a formal sense for this group of insects.",
+          "translation": "El término bug es utilizado por los entomólogos en un sentido formal para este grupo de insectos.",
+          "language": "es",
+          "audio_seconds": 6.72,
+          "asr_seconds": 0.22631691698916256,
+          "processing_seconds": 4.804198397323489e-05,
+          "translation_seconds": 0.22811462497338653,
+          "compute_seconds": 0.4544795839465223,
+          "rtf": 0.0676308904682325
+        }
+      ]
+    },
+    {
+      "id": "fleurs-test-1980",
+      "language": "fr",
+      "reference_english": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with one-hundred percent certainty.",
+      "raw_english": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with one 100% certainty.",
+      "english": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with one. 100% certainty.",
+      "raw_translation": "Malheureusement, l'étude de la circulation est difficile parce que le comportement du conducteur ne peut pas être prédit avec un 100% de certitude.",
+      "translation": "Malheureusement, l'étude de la circulation est difficile parce que le comportement du conducteur ne peut pas être prédit avec un. 100% de certitude.",
+      "gold_text_translation": "Malheureusement, il est difficile d'étudier le débit de la circulation parce que le comportement du conducteur ne peut être prédit avec une certitude de cent pour cent.",
+      "reference": "Malheureusement, il est difficile d'étudier le flux de circulation car le comportement des conducteurs ne peut être prédit avec cent pour cent de certitude.",
+      "audio_seconds": 12.64,
+      "pipeline_seconds": 0.7179548750282265,
+      "segments": [
+        {
+          "raw_english": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with one",
+          "english": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with one.",
+          "translation": "Malheureusement, l'étude de la circulation est difficile parce que le comportement du conducteur ne peut pas être prédit avec un.",
+          "language": "fr",
+          "audio_seconds": 8.0,
+          "asr_seconds": 0.20022645796416327,
+          "processing_seconds": 4.9209047574549913e-05,
+          "translation_seconds": 0.2771795409498736,
+          "compute_seconds": 0.47745520796161145,
+          "rtf": 0.05968190099520143
+        },
+        {
+          "raw_english": "100% certainty.",
+          "english": "100% certainty.",
+          "translation": "100% de certitude.",
+          "language": "fr",
+          "audio_seconds": 4.64,
+          "asr_seconds": 0.13302837504306808,
+          "processing_seconds": 2.8332986403256655e-05,
+          "translation_seconds": 0.05667237500892952,
+          "compute_seconds": 0.18972908303840086,
+          "rtf": 0.040889888585862254
+        }
+      ]
+    },
+    {
+      "id": "fleurs-test-1771",
+      "language": "fr",
+      "reference_english": "Remember that even though music on the main stages may have finished, there may be sections of the festival that will keep playing music until late into the night.",
+      "raw_english": "Remember that even though music on the main stages may have finished, there may be sections of the festival that will keep playing music until late into the night.",
+      "english": "Remember that even though music on the main stages may have finished, there may be sections of the festival that will keep playing music until late into the night.",
+      "raw_translation": "Rappelez-vous que même si la musique sur les principales scènes a peut-être fini, il peut y avoir des sections du festival qui continueront à jouer de la musique jusqu'à tard dans la nuit.",
+      "translation": "Rappelez-vous que même si la musique sur les principales scènes a peut-être fini, il peut y avoir des sections du festival qui continueront à jouer de la musique jusqu'à tard dans la nuit.",
+      "gold_text_translation": "Rappelez-vous que même si la musique sur les principales scènes a peut-être fini, il peut y avoir des sections du festival qui continueront à jouer de la musique jusqu'à tard dans la nuit.",
+      "reference": "N'oubliez pas que même si les spectacles musicaux sont terminés sur les scènes principales, d'autres spectacles musicaux peuvent se poursuivre jusqu'à tard dans la nuit sur d'autres sites du festival.",
+      "audio_seconds": 8.94,
+      "pipeline_seconds": 0.7531987500260584,
+      "segments": [
+        {
+          "raw_english": "Remember that even though music on the main stages may have finished, there may be sections of the festival that will keep playing music until late into the night.",
+          "english": "Remember that even though music on the main stages may have finished, there may be sections of the festival that will keep playing music until late into the night.",
+          "translation": "Rappelez-vous que même si la musique sur les principales scènes a peut-être fini, il peut y avoir des sections du festival qui continueront à jouer de la musique jusqu'à tard dans la nuit.",
+          "language": "fr",
+          "audio_seconds": 8.0,
+          "asr_seconds": 0.31190487497951835,
+          "processing_seconds": 6.841699359938502e-05,
+          "translation_seconds": 0.4047903750324622,
+          "compute_seconds": 0.7167636670055799,
+          "rtf": 0.08959545837569749
+        }
+      ]
+    },
+    {
+      "id": "fleurs-test-1669",
+      "language": "fr",
+      "reference_english": "Police superintendent Chandra Shekhar Solanki said the accused appeared in court with covered faces.",
+      "raw_english": "Police Superintendent Chandra Shikar Solanki said that accused appeared in court with covered faces.",
+      "english": "Police Superintendent Chandra Shikar Solanki said that accused appeared in court with covered faces.",
+      "raw_translation": "Le commissaire de police Chandra Shikar Solanki a dit que l'accusé a comparu devant le tribunal avec des visages couverts.",
+      "translation": "Le commissaire de police Chandra Shikar Solanki a dit que l'accusé a comparu devant le tribunal avec des visages couverts.",
+      "gold_text_translation": "La commissaire de police Chandra Shekhar Solanki a dit que l'accusé a comparu devant le tribunal avec des visages couverts.",
+      "reference": "Chandra Shekhar Solanki, commissaire de police, a déclaré que les personnes accusées avaient le visage dissimulé lorsqu'elles ont comparu devant le tribunal.",
+      "audio_seconds": 7.2,
+      "pipeline_seconds": 0.5379040410043672,
+      "segments": [
+        {
+          "raw_english": "Police Superintendent Chandra Shikar Solanki said that accused appeared in court with covered faces.",
+          "english": "Police Superintendent Chandra Shikar Solanki said that accused appeared in court with covered faces.",
+          "translation": "Le commissaire de police Chandra Shikar Solanki a dit que l'accusé a comparu devant le tribunal avec des visages couverts.",
+          "language": "fr",
+          "audio_seconds": 7.2,
+          "asr_seconds": 0.22140133404172957,
+          "processing_seconds": 4.2499974370002747e-05,
+          "translation_seconds": 0.28681308298837394,
+          "compute_seconds": 0.5082569170044735,
+          "rtf": 0.07059123847284354
+        }
+      ]
+    },
+    {
+      "id": "fleurs-test-1949",
+      "language": "fr",
+      "reference_english": "The term bug is used by entomologists in a formal sense for this group of insects.",
+      "raw_english": "The term bug is used by entomologists in a formal sense for this group of insects.",
+      "english": "The term bug is used by entomologists in a formal sense for this group of insects.",
+      "raw_translation": "Le terme bug est utilisé par les entomologistes dans un sens formel pour ce groupe d'insectes.",
+      "translation": "Le terme bug est utilisé par les entomologistes dans un sens formel pour ce groupe d'insectes.",
+      "gold_text_translation": "Le terme bug est utilisé par les entomologistes dans un sens formel pour ce groupe d'insectes.",
+      "reference": "Le terme « insecte » est utilisé par les entomologistes dans un sens formel pour ce groupe d’insectes.",
+      "audio_seconds": 6.72,
+      "pipeline_seconds": 0.48328133299946785,
+      "segments": [
+        {
+          "raw_english": "The term bug is used by entomologists in a formal sense for this group of insects.",
+          "english": "The term bug is used by entomologists in a formal sense for this group of insects.",
+          "translation": "Le terme bug est utilisé par les entomologistes dans un sens formel pour ce groupe d'insectes.",
+          "language": "fr",
+          "audio_seconds": 6.72,
+          "asr_seconds": 0.22088958299718797,
+          "processing_seconds": 4.4666987378150225e-05,
+          "translation_seconds": 0.23467750003328547,
+          "compute_seconds": 0.4556117500178516,
+          "rtf": 0.0677993675621803
+        }
+      ]
+    },
+    {
+      "id": "fleurs-test-1980",
+      "language": "de",
+      "reference_english": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with one-hundred percent certainty.",
+      "raw_english": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with one 100% certainty.",
+      "english": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with one. 100% certainty.",
+      "raw_translation": "Leider ist das Studium des Verkehrsflusses schwierig, weil das Verhalten des Fahrers nicht mit einem vorausgesagt werden kann. 100% Sicherheit.",
+      "translation": "Leider ist das Studium des Verkehrsflusses schwierig, weil das Verhalten des Fahrers nicht mit einem vorausgesagt werden kann. 100% Sicherheit.",
+      "gold_text_translation": "Leider ist das Studium des Verkehrsflusses schwierig, weil das Verhalten des Fahrers nicht mit hundertprozentiger Sicherheit vorhergesagt werden kann.",
+      "reference": "Leider fällt das Studium von Verkehrsflüssen schwer, da man Fahrerverhalten nicht mit hundertprozentiger Sicherheit voraussagen kann.",
+      "audio_seconds": 12.64,
+      "pipeline_seconds": 0.6938996250391938,
+      "segments": [
+        {
+          "raw_english": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with one",
+          "english": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with one.",
+          "translation": "Leider ist das Studium des Verkehrsflusses schwierig, weil das Verhalten des Fahrers nicht mit einem vorausgesagt werden kann.",
+          "language": "de",
+          "audio_seconds": 8.0,
+          "asr_seconds": 0.2017378339660354,
+          "processing_seconds": 4.816602449864149e-05,
+          "translation_seconds": 0.2517178750131279,
+          "compute_seconds": 0.45350387500366196,
+          "rtf": 0.056687984375457745
+        },
+        {
+          "raw_english": "100% certainty.",
+          "english": "100% certainty.",
+          "translation": "100% Sicherheit.",
+          "language": "de",
+          "audio_seconds": 4.64,
+          "asr_seconds": 0.1330299160326831,
+          "processing_seconds": 2.6333960704505444e-05,
+          "translation_seconds": 0.05598741600988433,
+          "compute_seconds": 0.18904366600327194,
+          "rtf": 0.04074216939725689
+        }
+      ]
+    },
+    {
+      "id": "fleurs-test-1771",
+      "language": "de",
+      "reference_english": "Remember that even though music on the main stages may have finished, there may be sections of the festival that will keep playing music until late into the night.",
+      "raw_english": "Remember that even though music on the main stages may have finished, there may be sections of the festival that will keep playing music until late into the night.",
+      "english": "Remember that even though music on the main stages may have finished, there may be sections of the festival that will keep playing music until late into the night.",
+      "raw_translation": "Denken Sie daran, dass, auch wenn die Musik auf den Hauptbühnen beendet sein mag, es Abschnitte des Festivals geben kann, die bis spät in die Nacht Musik spielen werden.",
+      "translation": "Denken Sie daran, dass, auch wenn die Musik auf den Hauptbühnen beendet sein mag, es Abschnitte des Festivals geben kann, die bis spät in die Nacht Musik spielen werden.",
+      "gold_text_translation": "Denken Sie daran, dass, auch wenn die Musik auf den Hauptbühnen beendet sein mag, es Abschnitte des Festivals geben kann, die bis spät in die Nacht Musik spielen werden.",
+      "reference": "Denken Sie daran, dass auf Teilen des Festivals noch bis spät in die Nacht Musik gespielt wird, auch wenn die Musik auf den Hauptbühnen schon aufgehört hat.",
+      "audio_seconds": 8.94,
+      "pipeline_seconds": 0.6857702910201624,
+      "segments": [
+        {
+          "raw_english": "Remember that even though music on the main stages may have finished, there may be sections of the festival that will keep playing music until late into the night.",
+          "english": "Remember that even though music on the main stages may have finished, there may be sections of the festival that will keep playing music until late into the night.",
+          "translation": "Denken Sie daran, dass, auch wenn die Musik auf den Hauptbühnen beendet sein mag, es Abschnitte des Festivals geben kann, die bis spät in die Nacht Musik spielen werden.",
+          "language": "de",
+          "audio_seconds": 8.0,
+          "asr_seconds": 0.3176642920006998,
+          "processing_seconds": 5.383300594985485e-05,
+          "translation_seconds": 0.33126820798497647,
+          "compute_seconds": 0.6489863329916261,
+          "rtf": 0.08112329162395326
+        }
+      ]
+    },
+    {
+      "id": "fleurs-test-1669",
+      "language": "de",
+      "reference_english": "Police superintendent Chandra Shekhar Solanki said the accused appeared in court with covered faces.",
+      "raw_english": "Police Superintendent Chandra Shikar Solanki said that accused appeared in court with covered faces.",
+      "english": "Police Superintendent Chandra Shikar Solanki said that accused appeared in court with covered faces.",
+      "raw_translation": "Polizei Superintendent Chandra Shikar Solanki sagte, dass Angeklagte vor Gericht mit verdeckten Gesichtern erschienen.",
+      "translation": "Polizei Superintendent Chandra Shikar Solanki sagte, dass Angeklagte vor Gericht mit verdeckten Gesichtern erschienen.",
+      "gold_text_translation": "Polizeikommissarin Chandra Shekhar Solanki sagte, der Angeklagte erschien vor Gericht mit verdeckten Gesichtern.",
+      "reference": "Die Polizeipräsidentin Chandra Shekhar Solanki gab an, die Angeklagten seien mit bedeckten Gesichtern vor Gericht erschienen.",
+      "audio_seconds": 7.2,
+      "pipeline_seconds": 0.5126285000005737,
+      "segments": [
+        {
+          "raw_english": "Police Superintendent Chandra Shikar Solanki said that accused appeared in court with covered faces.",
+          "english": "Police Superintendent Chandra Shikar Solanki said that accused appeared in court with covered faces.",
+          "translation": "Polizei Superintendent Chandra Shikar Solanki sagte, dass Angeklagte vor Gericht mit verdeckten Gesichtern erschienen.",
+          "language": "de",
+          "audio_seconds": 7.2,
+          "asr_seconds": 0.22669120802311227,
+          "processing_seconds": 4.3625012040138245e-05,
+          "translation_seconds": 0.2591497919638641,
+          "compute_seconds": 0.4858846249990165,
+          "rtf": 0.06748397569430785
+        }
+      ]
+    },
+    {
+      "id": "fleurs-test-1949",
+      "language": "de",
+      "reference_english": "The term bug is used by entomologists in a formal sense for this group of insects.",
+      "raw_english": "The term bug is used by entomologists in a formal sense for this group of insects.",
+      "english": "The term bug is used by entomologists in a formal sense for this group of insects.",
+      "raw_translation": "Der Begriff Bug wird von Entomologen in einem formalen Sinne für diese Gruppe von Insekten verwendet.",
+      "translation": "Der Begriff Bug wird von Entomologen in einem formalen Sinne für diese Gruppe von Insekten verwendet.",
+      "gold_text_translation": "Der Begriff Bug wird von Entomologen in einem formalen Sinne für diese Gruppe von Insekten verwendet.",
+      "reference": "Der Begriff „Wanze“ wird von Entomologen in einem formalen Sinn für diese Insektengruppe verwendet.",
+      "audio_seconds": 6.72,
+      "pipeline_seconds": 0.4671600830042735,
+      "segments": [
+        {
+          "raw_english": "The term bug is used by entomologists in a formal sense for this group of insects.",
+          "english": "The term bug is used by entomologists in a formal sense for this group of insects.",
+          "translation": "Der Begriff Bug wird von Entomologen in einem formalen Sinne für diese Gruppe von Insekten verwendet.",
+          "language": "de",
+          "audio_seconds": 6.72,
+          "asr_seconds": 0.22281391598517075,
+          "processing_seconds": 4.516699118539691e-05,
+          "translation_seconds": 0.21672016702359542,
+          "compute_seconds": 0.43957924999995157,
+          "rtf": 0.06541357886904041
+        }
+      ]
+    }
+  ],
+  "timing_note": "Warm model weights; pipeline wall time includes resampling and VAD. Excludes baseline translations, metric scoring and audio capture wait. This is offline throughput, not end-to-end live subtitle latency."
+}
