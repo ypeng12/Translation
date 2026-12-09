@@ -1,0 +1,1125 @@
+{
+  "config": "large-v2+spec",
+  "size": "large-v2",
+  "technique": "spec",
+  "main_model": "openai/whisper-large-v2",
+  "draft_model": "distil-whisper/distil-large-v2",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "fp16": true,
+  "threads": 6,
+  "setting": "cuda-fp16",
+  "repeats": 3,
+  "machine": {
+    "cpu": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.12.0+cu130"
+  },
+  "summary": {
+    "wer": 0.056666666666666664,
+    "audio_seconds": 375.14,
+    "asr_seconds": 38.49655000000106,
+    "encoder_seconds": 9.20051359999828,
+    "decoder_seconds": 29.296036400002777,
+    "asr_rtf": 0.10261915551527712,
+    "translation": {
+      "es": {
+        "chrf_pp": 49.27978823850917,
+        "mt_seconds": 17.749642599970684,
+        "end_to_end_rtf": 0.14993387162118607
+      },
+      "fr": {
+        "chrf_pp": 63.55083352648187,
+        "mt_seconds": 18.56817020001472,
+        "end_to_end_rtf": 0.15211579730238253
+      },
+      "de": {
+        "chrf_pp": 57.32723120109618,
+        "mt_seconds": 17.65750020001724,
+        "end_to_end_rtf": 0.14968825025328758
+      }
+    }
+  },
+  "samples": [
+    {
+      "id": "fleurs-test-1980",
+      "audio_seconds": 12.64,
+      "reference_english": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with one-hundred percent certainty.",
+      "hypothesis": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with 100% certainty.",
+      "deterministic": true,
+      "tokens": 18,
+      "asr_seconds": [
+        0.5772026000049664,
+        0.6190236999973422,
+        0.5972900999913691
+      ],
+      "asr_seconds_mean": 0.5978387999978926,
+      "asr_seconds_std": 0.020915948577961828,
+      "encoder_seconds_mean": 0.22355530000155946,
+      "wer": 0.0,
+      "translations": {
+        "es": "Desafortunadamente, estudiar el flujo de tráfico es difícil porque el comportamiento del conductor no se puede predecir con 100% de certeza.",
+        "fr": "Malheureusement, il est difficile d'étudier le débit de la circulation parce que le comportement du conducteur ne peut être prédit avec certitude à 100%.",
+        "de": "Leider ist das Studium des Verkehrsflusses schwierig, weil das Verhalten des Fahrers nicht mit 100% Sicherheit vorhergesagt werden kann."
+      },
+      "chrf_pp": {
+        "es": 40.22999591681325,
+        "fr": 69.48660282616203,
+        "de": 45.58198948707239
+      }
+    },
+    {
+      "id": "fleurs-test-1771",
+      "audio_seconds": 8.94,
+      "reference_english": "Remember that even though music on the main stages may have finished, there may be sections of the festival that will keep playing music until late into the night.",
+      "hypothesis": "Remember that even though music on the main stages may have finished, there may be sections of the festival that will keep playing music until late into the night.",
+      "deterministic": true,
+      "tokens": 31,
+      "asr_seconds": [
+        1.0505322999961209,
+        1.1333980000053998,
+        1.0819046999968123
+      ],
+      "asr_seconds_mean": 1.088611666666111,
+      "asr_seconds_std": 0.04183800438517911,
+      "encoder_seconds_mean": 0.23892683333542664,
+      "wer": 0.0,
+      "translations": {
+        "es": "Recuerde que aunque la música en los escenarios principales puede haber terminado, puede haber secciones del festival que seguirán tocando música hasta altas horas de la noche.",
+        "fr": "Rappelez-vous que même si la musique sur les principales scènes a peut-être fini, il peut y avoir des sections du festival qui continueront à jouer de la musique jusqu'à tard dans la nuit.",
+        "de": "Denken Sie daran, dass, auch wenn die Musik auf den Hauptbühnen beendet sein mag, es Abschnitte des Festivals geben kann, die bis spät in die Nacht Musik spielen werden."
+      },
+      "chrf_pp": {
+        "es": 37.64067209919755,
+        "fr": 42.88404038490052,
+        "de": 65.49088367080675
+      }
+    },
+    {
+      "id": "fleurs-test-1669",
+      "audio_seconds": 9.14,
+      "reference_english": "Police superintendent Chandra Shekhar Solanki said the accused appeared in court with covered faces.",
+      "hypothesis": "Police Superintendent Shonra Shankar Solansky said he accused the peer in court with covered faces.",
+      "deterministic": true,
+      "tokens": 21,
+      "asr_seconds": [
+        1.1333163999952376,
+        0.7708755999919958,
+        0.7346574999974109
+      ],
+      "asr_seconds_mean": 0.8796164999948815,
+      "asr_seconds_std": 0.22045558994261738,
+      "encoder_seconds_mean": 0.2345830000025065,
+      "wer": 0.42857142857142855,
+      "translations": {
+        "es": "La Superintendente de Policía Shonra Shankar Solansky dijo que acusó al compañero en la corte con las caras cubiertas.",
+        "fr": "Le commissaire de police Shonra Shankar Solansky a dit qu'il a accusé le pair au tribunal avec des visages couverts.",
+        "de": "Polizei Superintendent Shonra Shankar Solansky sagte, er beschuldigte den Peer vor Gericht mit verdeckten Gesichtern."
+      },
+      "chrf_pp": {
+        "es": 28.019034083333416,
+        "fr": 32.067639334375805,
+        "de": 37.5688947331841
+      }
+    },
+    {
+      "id": "fleurs-test-1949",
+      "audio_seconds": 6.72,
+      "reference_english": "The term bug is used by entomologists in a formal sense for this group of insects.",
+      "hypothesis": "The term bug is used by entomologists in a formal sense for this group of insects.",
+      "deterministic": true,
+      "tokens": 19,
+      "asr_seconds": [
+        0.7690227999992203,
+        0.6281995000026654,
+        0.6064082000084454
+      ],
+      "asr_seconds_mean": 0.667876833336777,
+      "asr_seconds_std": 0.08827001256326852,
+      "encoder_seconds_mean": 0.2209526000030261,
+      "wer": 0.0,
+      "translations": {
+        "es": "El término bug es utilizado por los entomólogos en un sentido formal para este grupo de insectos.",
+        "fr": "Le terme bug est utilisé par les entomologistes dans un sens formel pour ce groupe d'insectes.",
+        "de": "Der Begriff Bug wird von Entomologen in einem formalen Sinne für diese Gruppe von Insekten verwendet."
+      },
+      "chrf_pp": {
+        "es": 54.13574209407671,
+        "fr": 80.80420837369789,
+        "de": 74.33102857142102
+      }
+    },
+    {
+      "id": "fleurs-test-1832",
+      "audio_seconds": 10.38,
+      "reference_english": "Popular sports include football, basketball, volleyball, water-polo, fencing, rugby, cycling, ice hockey, roller hockey and F1 motor racing.",
+      "hypothesis": "Popular sports include football, basketball, volleyball, water polo, fencing, rugby, cycling, ice hockey, roller hockey, and F1 motor racing.",
+      "deterministic": true,
+      "tokens": 32,
+      "asr_seconds": [
+        0.6584569000115152,
+        0.6651642000069842,
+        0.6369969000079436
+      ],
+      "asr_seconds_mean": 0.6535393333421476,
+      "asr_seconds_std": 0.014713464709909205,
+      "encoder_seconds_mean": 0.23284056666792216,
+      "wer": 0.0,
+      "translations": {
+        "es": "Los deportes populares incluyen fútbol, baloncesto, voleibol, waterpolo, esgrima, rugby, ciclismo, hockey sobre hielo, hockey sobre rodillos y carreras de automovilismo F1.",
+        "fr": "Les sports les plus populaires sont le football, le basket-ball, le volley-ball, le water polo, l'escrime, le rugby, le cyclisme, le hockey sur glace, le hockey à roulettes et la course automobile F1.",
+        "de": "Zu den beliebten Sportarten gehören Fußball, Basketball, Volleyball, Wasserball, Fechten, Rugby, Radfahren, Eishockey, Rollhockey und F1-Motorsport."
+      },
+      "chrf_pp": {
+        "es": 44.92586603545025,
+        "fr": 75.60784235684979,
+        "de": 94.4047601441592
+      }
+    },
+    {
+      "id": "fleurs-test-1915",
+      "audio_seconds": 13.34,
+      "reference_english": "You can use boda-boda (motorcycle taxi) to get around Goma. The normal (local) price is ~500 Congolese Francs for the short ride.",
+      "hypothesis": "You can use Boda Boda motorcycle taxi to get around Goma. The normal local price is 500 Congolese francs for the short ride.",
+      "deterministic": true,
+      "tokens": 31,
+      "asr_seconds": [
+        1.3490863000042737,
+        1.3189296999917133,
+        1.1469423000089591
+      ],
+      "asr_seconds_mean": 1.2716527666683153,
+      "asr_seconds_std": 0.10904989913739117,
+      "encoder_seconds_mean": 0.23551873333538728,
+      "wer": 0.15,
+      "translations": {
+        "es": "Usted puede utilizar el mototaxi Boda Boda para moverse por Goma. El precio local normal es de 500 francos congoleños para el viaje corto.",
+        "fr": "Vous pouvez utiliser Boda Boda moto taxi pour se déplacer autour de Goma. Le prix local normal est de 500 francs congolais pour le court trajet.",
+        "de": "Sie können Boda Boda Motorrad Taxi verwenden, um Goma zu umgehen. Der normale lokale Preis ist 500 kongolesische Francs für die kurze Fahrt."
+      },
+      "chrf_pp": {
+        "es": 34.15576051209331,
+        "fr": 53.78070408267239,
+        "de": 47.44713304424618
+      }
+    },
+    {
+      "id": "fleurs-test-1673",
+      "audio_seconds": 10.08,
+      "reference_english": "During the Revolutionary War, the thirteen states first formed a weak central government—with the Congress being its only component—under the Articles of Confederation.",
+      "hypothesis": "During the Revolutionary War, the 13 states first formed a weak central government, with the Congress being its only component under the Articles of Confederation.",
+      "deterministic": true,
+      "tokens": 32,
+      "asr_seconds": [
+        0.9216161999938777,
+        0.8325058999907924,
+        0.8872878999973182
+      ],
+      "asr_seconds_mean": 0.8804699999939961,
+      "asr_seconds_std": 0.0449446794626621,
+      "encoder_seconds_mean": 0.2237165000018043,
+      "wer": 0.0,
+      "translations": {
+        "es": "Durante la guerra revolucionaria, los 13 estados formaron por primera vez un gobierno central débil, siendo el Congreso su único componente bajo los Artículos de la Confederación.",
+        "fr": "Pendant la guerre révolutionnaire, les 13 États ont d'abord formé un gouvernement central faible, le Congrès étant sa seule composante dans le cadre des articles de la Confédération.",
+        "de": "Während des Revolutionskrieges bildeten die 13 Staaten zunächst eine schwache Zentralregierung, wobei der Kongress seine einzige Komponente unter den Konföderationen war."
+      },
+      "chrf_pp": {
+        "es": 58.160862186220086,
+        "fr": 81.15463234800943,
+        "de": 45.52630003729202
+      }
+    },
+    {
+      "id": "fleurs-test-1877",
+      "audio_seconds": 19.56,
+      "reference_english": "Current senator and Argentine First Lady Cristina Fernandez de Kirchner announced her presidential candidacy yesterday evening in La Plata, a city 50 kilometers (31 miles) away from Buenos Aires.",
+      "hypothesis": "Current Senator and Argentine First Lady Cristina Fernandez de Kirchner announced her presidential candidacy yesterday evening in La Plata, a city 50 kilometers, 31 miles away from Buenos Aires.",
+      "deterministic": true,
+      "tokens": 39,
+      "asr_seconds": [
+        1.2297849000024144,
+        0.8130252999981167,
+        0.8295859000063501
+      ],
+      "asr_seconds_mean": 0.9574653666689604,
+      "asr_seconds_std": 0.2359809516557868,
+      "encoder_seconds_mean": 0.2267615999977958,
+      "wer": 0.07407407407407407,
+      "translations": {
+        "es": "La actual Senadora y Primera Dama Argentina Cristina Fernández de Kirchner anunció su candidatura presidencial ayer por la noche en La Plata, una ciudad a 50 kilómetros, a 31 millas de Buenos Aires.",
+        "fr": "La sénatrice actuelle et la première dame argentine Cristina Fernandez de Kirchner a annoncé sa candidature présidentielle hier soir à La Plata, une ville située à 50 kilomètres de Buenos Aires.",
+        "de": "Die aktuelle Senatorin und Argentinierin First Lady Cristina Fernandez de Kirchner kündigte gestern Abend ihre Präsidentschaftskandidatur in La Plata an, einer Stadt 50 Kilometer von Buenos Aires entfernt."
+      },
+      "chrf_pp": {
+        "es": 50.32173013642824,
+        "fr": 77.06135224299229,
+        "de": 76.98995431255379
+      }
+    },
+    {
+      "id": "fleurs-test-1860",
+      "audio_seconds": 4.56,
+      "reference_english": "The governor's office said nineteen of the injured were police officers.",
+      "hypothesis": "The governor's office and 19 of the injured were police officers.",
+      "deterministic": true,
+      "tokens": 13,
+      "asr_seconds": [
+        0.5479551000025822,
+        0.599119199992856,
+        0.5996779999986757
+      ],
+      "asr_seconds_mean": 0.5822507666647047,
+      "asr_seconds_std": 0.029702232714245373,
+      "encoder_seconds_mean": 0.22971050000342075,
+      "wer": 0.08333333333333333,
+      "translations": {
+        "es": "La oficina del gobernador y 19 de los heridos eran oficiales de policía.",
+        "fr": "Le bureau du gouverneur et 19 des blessés étaient des policiers.",
+        "de": "Das Büro des Gouverneurs und 19 der Verletzten waren Polizeibeamte."
+      },
+      "chrf_pp": {
+        "es": 25.80491419603897,
+        "fr": 56.35344392175241,
+        "de": 42.61051416451151
+      }
+    },
+    {
+      "id": "fleurs-test-1935",
+      "audio_seconds": 8.54,
+      "reference_english": "However, that is not true. Although there is something written on the back of the document, it is not a treasure map.",
+      "hypothesis": "However, that is not true. Although there is something written on the back of the document, it is not a treasure map.",
+      "deterministic": true,
+      "tokens": 26,
+      "asr_seconds": [
+        1.0225224000023445,
+        1.0228751999966335,
+        1.031572200008668
+      ],
+      "asr_seconds_mean": 1.0256566000025487,
+      "asr_seconds_std": 0.005126095934850614,
+      "encoder_seconds_mean": 0.23950406665971968,
+      "wer": 0.0,
+      "translations": {
+        "es": "Sin embargo, eso no es cierto. Aunque hay algo escrito en la parte posterior del documento, no es un mapa del tesoro.",
+        "fr": "Cependant, ce n'est pas vrai. Bien qu'il y ait quelque chose écrit au verso du document, ce n'est pas une carte au trésor.",
+        "de": "Das ist jedoch nicht wahr. Obwohl etwas auf der Rückseite des Dokuments steht, ist es keine Schatzkarte."
+      },
+      "chrf_pp": {
+        "es": 49.462297909712774,
+        "fr": 80.03704169262662,
+        "de": 45.48863719654599
+      }
+    },
+    {
+      "id": "fleurs-test-1674",
+      "audio_seconds": 5.64,
+      "reference_english": "In some areas boiling water for a minute is enough, in others several minutes are needed.",
+      "hypothesis": "In some areas, boiling water for a minute is enough and other several minutes are needed.",
+      "deterministic": true,
+      "tokens": 18,
+      "asr_seconds": [
+        0.5586034000007203,
+        0.5572171999956481,
+        0.48586889999569394
+      ],
+      "asr_seconds_mean": 0.5338964999973541,
+      "asr_seconds_std": 0.04159889612781951,
+      "encoder_seconds_mean": 0.22838749999937136,
+      "wer": 0.125,
+      "translations": {
+        "es": "En algunas zonas, el agua hirviendo durante un minuto es suficiente y otros varios minutos son necesarios.",
+        "fr": "Dans certaines régions, l'eau bouillante pendant une minute est suffisante et d'autres minutes sont nécessaires.",
+        "de": "In einigen Bereichen ist kochendes Wasser für eine Minute genug und andere mehrere Minuten benötigt werden."
+      },
+      "chrf_pp": {
+        "es": 48.88868146690705,
+        "fr": 41.49126922650891,
+        "de": 42.937983792202786
+      }
+    },
+    {
+      "id": "fleurs-test-1675",
+      "audio_seconds": 6.6,
+      "reference_english": "All nouns, alongside the word Sie for you, always begin with a capital letter, even in the middle of a sentence.",
+      "hypothesis": "All nouns alongside the word C for you always begin with a capital letter even in the middle of a sentence.",
+      "deterministic": true,
+      "tokens": 22,
+      "asr_seconds": [
+        0.9518012000044109,
+        0.9083540999999968,
+        0.7742808999901172
+      ],
+      "asr_seconds_mean": 0.878145399998175,
+      "asr_seconds_std": 0.09253533593250347,
+      "encoder_seconds_mean": 0.23917313332882864,
+      "wer": 0.047619047619047616,
+      "translations": {
+        "es": "Todos los sustantivos junto a la palabra C para usted siempre comienzan con una letra mayúscula incluso en medio de una oración.",
+        "fr": "Tous les noms à côté du mot C pour vous commencent toujours par une lettre majuscule même au milieu d'une phrase.",
+        "de": "Alle Substantive neben dem Wort C für Sie beginnen immer mit einem Großbuchstaben auch in der Mitte eines Satzes."
+      },
+      "chrf_pp": {
+        "es": 38.53887535900604,
+        "fr": 60.12467187971371,
+        "de": 74.14184957493873
+      }
+    },
+    {
+      "id": "fleurs-test-1728",
+      "audio_seconds": 5.76,
+      "reference_english": "The cabbage juice changes color depending on how acidic or basic (alkaline) the chemical is.",
+      "hypothesis": "The cabbage juice changes color depending on how acidic, basic alkaline the chemical is.",
+      "deterministic": true,
+      "tokens": 17,
+      "asr_seconds": [
+        0.6263140000082785,
+        0.6420663999888347,
+        0.56355999999505
+      ],
+      "asr_seconds_mean": 0.6106467999973878,
+      "asr_seconds_std": 0.041532030736914034,
+      "encoder_seconds_mean": 0.23004263333859853,
+      "wer": 0.14285714285714285,
+      "translations": {
+        "es": "El jugo de col cambia de color dependiendo de cuán ácido, básico alcalino es el producto químico.",
+        "fr": "Le jus de chou change de couleur en fonction de l'acidité, basique alcaline, le produit chimique est.",
+        "de": "Der Kohlsaft verändert die Farbe, je nachdem, wie saure, alkalische Grundsubstanz die Chemikalie ist."
+      },
+      "chrf_pp": {
+        "es": 32.739641560116375,
+        "fr": 65.96254473891175,
+        "de": 60.098456530832436
+      }
+    },
+    {
+      "id": "fleurs-test-1798",
+      "audio_seconds": 13.18,
+      "reference_english": "In its early days, the show was featured solely at the long-running internet radio site TogiNet Radio, a site focused on talk radio.",
+      "hypothesis": "In its early days the show was featured solely at the long-running internet radio site Toki Net Radio, a site focused on talk radio.",
+      "deterministic": true,
+      "tokens": 29,
+      "asr_seconds": [
+        1.112675099997432,
+        0.9104074999922886,
+        0.9258627999952296
+      ],
+      "asr_seconds_mean": 0.9829817999949834,
+      "asr_seconds_std": 0.11258321643872621,
+      "encoder_seconds_mean": 0.2293936999970659,
+      "wer": 0.08333333333333333,
+      "translations": {
+        "es": "En sus primeros días el programa se presentó únicamente en el sitio de radio de Internet Toki Net Radio, un sitio centrado en la radio de conversación.",
+        "fr": "À ses débuts, l'émission a été présentée uniquement sur le site Internet de longue date de la radio Toki Net Radio, un site axé sur la radio vocale.",
+        "de": "In den frühen Tagen wurde die Show ausschließlich auf der seit langem laufenden Internet-Radio-Website Toki Net Radio, eine Website auf Talk-Radio konzentriert."
+      },
+      "chrf_pp": {
+        "es": 44.38927464611497,
+        "fr": 47.52359744067861,
+        "de": 46.09059649240192
+      }
+    },
+    {
+      "id": "fleurs-test-1924",
+      "audio_seconds": 7.68,
+      "reference_english": "Four skiers in the women's sitting group failed to finish their runs, and 45 of the 117 total skiers in the Giant Slalom failed to rank in the race.",
+      "hypothesis": "Four skiers in the women's skating group failed to finish their runs and 45 of the 117 total skiers in the Giants' slalom failed to rank in the race.",
+      "deterministic": true,
+      "tokens": 37,
+      "asr_seconds": [
+        1.8363334000023315,
+        1.961225100007141,
+        1.641582299998845
+      ],
+      "asr_seconds_mean": 1.813046933336106,
+      "asr_seconds_std": 0.16108871638520747,
+      "encoder_seconds_mean": 0.24433366667168835,
+      "wer": 0.06666666666666667,
+      "translations": {
+        "es": "Cuatro esquiadores del grupo de patinaje femenino no lograron terminar sus carreras y 45 de los 117 esquiadores totales en el slalom de los Gigantes no lograron clasificarse en la carrera.",
+        "fr": "Quatre skieurs du groupe féminin de patinage n'ont pas terminé leurs courses et 45 des 117 skieurs du slalom des Giants n'ont pas réussi à se classer dans la course.",
+        "de": "Vier Skifahrer in der Frauen-Skating-Gruppe schafften es nicht, ihre Läufe zu beenden, und 45 der insgesamt 117 Skifahrer im Slalom der Giants schafften es nicht, im Rennen zu rangieren."
+      },
+      "chrf_pp": {
+        "es": 46.58590041926429,
+        "fr": 35.63573875741354,
+        "de": 46.18429351571671
+      }
+    },
+    {
+      "id": "fleurs-test-1684",
+      "audio_seconds": 10.96,
+      "reference_english": "Apia is the capital of Samoa. The town is on the island of Upolu and has a population of just under 40,000.",
+      "hypothesis": "Apia is the capital of Samoa. The town is on the island of Upolut and has a population of just under 40,000.",
+      "deterministic": true,
+      "tokens": 30,
+      "asr_seconds": [
+        1.3806020000047283,
+        0.9915209000027971,
+        0.9469609999941895
+      ],
+      "asr_seconds_mean": 1.1063613000005716,
+      "asr_seconds_std": 0.23854217095991995,
+      "encoder_seconds_mean": 0.22720283332940502,
+      "wer": 0.045454545454545456,
+      "translations": {
+        "es": "Apia es la capital de Samoa. La ciudad se encuentra en la isla de Upolut y tiene una población de poco menos de 40.000 habitantes.",
+        "fr": "Apia est la capitale du Samoa. La ville est sur l'île d'Upolut et a une population d'un peu moins de 40 000 habitants.",
+        "de": "Apia ist die Hauptstadt von Samoa. Die Stadt liegt auf der Insel Upolut und hat knapp 40.000 Einwohner."
+      },
+      "chrf_pp": {
+        "es": 60.83618283998382,
+        "fr": 70.91208785675583,
+        "de": 54.185659990399074
+      }
+    },
+    {
+      "id": "fleurs-test-1936",
+      "audio_seconds": 12.6,
+      "reference_english": "Perry stated that he would \"return to Texas to assess the results of tonight's caucus, determine whether there is a path forward for myself in this race\", but later said that he would remain in the race and compete in the January 21 South Carolina primary.",
+      "hypothesis": "Perry stated that he would return to Texas to assess the results of tonight's caucus, determine whether it is a path forward for myself in this race, but later said that he would remain in the race and compete in the January 21st South Carolina primary.",
+      "deterministic": true,
+      "tokens": 51,
+      "asr_seconds": [
+        1.8285646000003908,
+        1.7344934000138892,
+        1.6434042000037152
+      ],
+      "asr_seconds_mean": 1.7354874000059983,
+      "asr_seconds_std": 0.09258420199321511,
+      "encoder_seconds_mean": 0.2219189666696669,
+      "wer": 0.0425531914893617,
+      "translations": {
+        "es": "Perry declaró que volvería a Texas para evaluar los resultados del caucus de esta noche, determinar si es un camino hacia adelante para mí en esta carrera, pero más tarde dijo que permanecería en la carrera y competiría en la primaria del 21 de enero en Carolina del Sur.",
+        "fr": "Perry a déclaré qu'il retournerait au Texas pour évaluer les résultats du caucus de ce soir, déterminer si c'est un chemin pour moi dans cette course, mais plus tard il a dit qu'il resterait dans la course et participerait à la primaire de Caroline du Sud du 21 janvier.",
+        "de": "Perry erklärte, dass er nach Texas zurückkehren würde, um die Ergebnisse des heutigen Kaukus zu bewerten, zu bestimmen, ob es ein Weg nach vorn für mich in diesem Rennen ist, aber später sagte, dass er im Rennen bleiben und in der 21. Januar South Carolina primär konkurrieren würde."
+      },
+      "chrf_pp": {
+        "es": 54.91039769911244,
+        "fr": 74.04495913391335,
+        "de": 49.47089138445825
+      }
+    },
+    {
+      "id": "fleurs-test-1661",
+      "audio_seconds": 6.36,
+      "reference_english": "He did not set a figure for the cuts, saying they will be made based on China's economic output.",
+      "hypothesis": "He did not set a figure for the cuts saying they will be made based on China's economic output.",
+      "deterministic": true,
+      "tokens": 21,
+      "asr_seconds": [
+        0.6658029999962309,
+        0.6023030000069411,
+        0.6044436999945901
+      ],
+      "asr_seconds_mean": 0.6241832333325874,
+      "asr_seconds_std": 0.0360596641964589,
+      "encoder_seconds_mean": 0.22224806666296595,
+      "wer": 0.0,
+      "translations": {
+        "es": "No estableció una cifra para los recortes diciendo que se harán sobre la base de la producción económica de China.",
+        "fr": "Il n'a pas fixé de chiffre pour les coupes en disant qu'elles seront faites en fonction de la production économique de la Chine.",
+        "de": "Er stellte keine Zahl für die Kürzungen fest, die auf der Grundlage der chinesischen Wirtschaftsleistung vorgenommen werden sollen."
+      },
+      "chrf_pp": {
+        "es": 67.98762700937488,
+        "fr": 56.12249664277451,
+        "de": 61.97845729318762
+      }
+    },
+    {
+      "id": "fleurs-test-1721",
+      "audio_seconds": 6.48,
+      "reference_english": "After the dam was built in 1963, the seasonal floods that would spread sediment throughout the river were halted.",
+      "hypothesis": "After the dam was built in 1963, the seasonal floods that would spread sediment throughout the river were halted.",
+      "deterministic": true,
+      "tokens": 22,
+      "asr_seconds": [
+        0.8153001000027871,
+        0.7838333999970928,
+        0.8536027999944054
+      ],
+      "asr_seconds_mean": 0.8175787666647617,
+      "asr_seconds_std": 0.03494047130926465,
+      "encoder_seconds_mean": 0.22686426667011497,
+      "wer": 0.0,
+      "translations": {
+        "es": "Después de la construcción de la presa en 1963, se detuvieron las inundaciones estacionales que propagarían sedimentos por todo el río.",
+        "fr": "Après la construction du barrage en 1963, les inondations saisonnières qui allaient répandre des sédiments dans toute la rivière ont été interrompues.",
+        "de": "Nachdem der Damm 1963 gebaut wurde, wurden die saisonalen Überschwemmungen, die Sedimente über den Fluss ausbreiten würden, gestoppt."
+      },
+      "chrf_pp": {
+        "es": 70.08704281495439,
+        "fr": 79.0627684916752,
+        "de": 44.295401253216994
+      }
+    },
+    {
+      "id": "fleurs-test-1869",
+      "audio_seconds": 10.98,
+      "reference_english": "Its long jaws were studded with more than 70 razor-sharp teeth, along with an extra set in the roof of its mouth, meaning that there was no escape for anything that crossed its path.",
+      "hypothesis": "Its long jaws were studded with more than 70 razor-sharp teeth along with an extra set in the roof of its mouth, meaning that it was no escape for anything that crossed its path.",
+      "deterministic": true,
+      "tokens": 40,
+      "asr_seconds": [
+        1.0903376000060234,
+        1.02300839999225,
+        1.0290968000044813
+      ],
+      "asr_seconds_mean": 1.0474809333342516,
+      "asr_seconds_std": 0.03723959669946435,
+      "encoder_seconds_mean": 0.22681466666108463,
+      "wer": 0.02857142857142857,
+      "translations": {
+        "es": "Sus largas mandíbulas fueron tachonadas con más de 70 dientes afilados en la navaja, junto con un conjunto extra en el techo de su boca, lo que significa que no fue un escape para nada que cruzara su camino.",
+        "fr": "Ses longues mâchoires étaient parsemées de plus de 70 dents rasées ainsi que d'un encastrement supplémentaire dans le toit de sa bouche, ce qui signifie qu'il n'y avait pas d'échappatoire pour quelque chose qui traversait son chemin.",
+        "de": "Seine langen Kiefer wurden mit mehr als 70 messerscharfen Zähnen sowie einem zusätzlichen Satz im Dach seines Mundes besetzt, was bedeutet, dass es kein Entkommen für alles war, das seinen Weg kreuzte."
+      },
+      "chrf_pp": {
+        "es": 39.57167074964022,
+        "fr": 52.29860940930201,
+        "de": 63.361897706857164
+      }
+    },
+    {
+      "id": "fleurs-test-1893",
+      "audio_seconds": 10.2,
+      "reference_english": "The Sundarbans are the largest littoral mangrove belt in the world, stretching 80 km (50 mi) into the Bangladeshi and Indian hinterland from the coast.",
+      "hypothesis": "The Sundarbans are the largest littoral mangrove belt in the world stretching 80 kilometers, 50 miles into the Bangladeshi and Indian hinterland from the coast.",
+      "deterministic": true,
+      "tokens": 35,
+      "asr_seconds": [
+        1.1703968000074383,
+        0.9581980000075419,
+        0.9833379000046989
+      ],
+      "asr_seconds_mean": 1.0373109000065597,
+      "asr_seconds_std": 0.11593919193805717,
+      "encoder_seconds_mean": 0.2203829333302565,
+      "wer": 0.13043478260869565,
+      "translations": {
+        "es": "Los Sundarbans son el cinturón de manglar litoral más grande del mundo que se extiende 80 kilómetros, 50 millas en el interior de Bangladesh e India desde la costa.",
+        "fr": "Les Sundarbans sont la plus grande ceinture de mangrove littorale du monde s'étendant sur 80 kilomètres, à 50 milles de la côte, dans l'arrière-pays bangladais et indien.",
+        "de": "Die Sundarbans sind der größte littorale Mangrovengürtel der Welt, der sich 80 Kilometer, 50 Meilen von der Küste ins Hinterland Bangladeschs und Indiens erstreckt."
+      },
+      "chrf_pp": {
+        "es": 55.42096823117657,
+        "fr": 67.36187542419219,
+        "de": 55.42172316357274
+      }
+    },
+    {
+      "id": "fleurs-test-1735",
+      "audio_seconds": 20.4,
+      "reference_english": "Researchers from Princeton University in the United States and Uppsala University in Sweden reported the new species evolved in just two generations, though this process had been believed to take much longer, due to breeding between an endemic Darwin finch, Geospiza fortes, and the immigrant cactus finch, Geospiza conirostris.",
+      "hypothesis": "Researchers from Princeton University in the United States and Uppsala University in Sweden reported the new species evolved in just two generations, though this process has been believed to take much longer due to the breeding between an endemic Darwin finch, Giospiza fortis, and the immigrant cactus finch, Giospiza conirostris.",
+      "deterministic": true,
+      "tokens": 70,
+      "asr_seconds": [
+        2.403257099998882,
+        2.510738599987235,
+        2.2592486000066856
+      ],
+      "asr_seconds_mean": 2.391081433330934,
+      "asr_seconds_std": 0.12618633114034541,
+      "encoder_seconds_mean": 0.21554593333470015,
+      "wer": 0.10204081632653061,
+      "translations": {
+        "es": "Investigadores de la Universidad de Princeton en los Estados Unidos y la Universidad de Uppsala en Suecia informaron de la nueva especie evolucionó en sólo dos generaciones, aunque se cree que este proceso toma mucho más tiempo debido a la crianza entre un pinzón Darwin endémico, Giospiza fortis, y el pinzón cactus inmigrante, Giospiza conirostris.",
+        "fr": "Des chercheurs de l'Université de Princeton aux États-Unis et de l'Université d'Uppsala en Suède ont signalé que la nouvelle espèce avait évolué en seulement deux générations, bien que ce processus ait pris beaucoup plus de temps en raison de l'élevage entre un darwin finch endémique, Giospiza fortis, et le cactus finch immigrant, Giospiza conirostris.",
+        "de": "Forscher der Princeton University in den Vereinigten Staaten und der Uppsala University in Schweden berichteten über die Entwicklung der neuen Spezies in nur zwei Generationen, obwohl dieser Prozess aufgrund der Züchtung zwischen einem endemischen Darwin Finch, Giospiza fortis, und dem Immigranten Cactus finch, Giospiza conirostris, viel länger dauert."
+      },
+      "chrf_pp": {
+        "es": 54.067626707555696,
+        "fr": 69.96841808408517,
+        "de": 62.560139859925926
+      }
+    },
+    {
+      "id": "fleurs-test-1996",
+      "audio_seconds": 13.98,
+      "reference_english": "Australia's Mitchell Gourley finished eleventh in the men's standing Super-G. Czech competitor Oldrich Jelinek finished sixteenth in the men's sitting Super-G.",
+      "hypothesis": "Australia's Mitchell Gourley finished 11th in the men's standing Super G. Czech competitor Uldrich Delenic finished 16th in the men's sitting Super G.",
+      "deterministic": true,
+      "tokens": 36,
+      "asr_seconds": [
+        1.1138792999990983,
+        1.1128992000012659,
+        1.0562466999981552
+      ],
+      "asr_seconds_mean": 1.0943417333328398,
+      "asr_seconds_std": 0.03299490600955674,
+      "encoder_seconds_mean": 0.21925836666681184,
+      "wer": 0.07692307692307693,
+      "translations": {
+        "es": "El australiano Mitchell Gourley terminó 11o en la posición de los hombres Super G. El competidor checo Uldrich Delenic terminó 16o en la posición de los hombres Super G.",
+        "fr": "L'Australien Mitchell Gourley a terminé 11e au classement masculin Super G. Le concurrent tchèque Uldrich Delenic a terminé 16e au classement masculin Super G.",
+        "de": "Australiens Mitchell Gourley beendete den 11. Platz in der Herrenwertung Super G. Der tschechische Konkurrent Uldrich Delenic beendete den 16. Platz im Herrensitz Super G."
+      },
+      "chrf_pp": {
+        "es": 32.62857956586135,
+        "fr": 37.908459003198246,
+        "de": 40.527264914343036
+      }
+    },
+    {
+      "id": "fleurs-test-1866",
+      "audio_seconds": 7.86,
+      "reference_english": "First, most riders wear riding boots with a heel and a smooth, quite narrow, sole.",
+      "hypothesis": "First, most riders wearing riding boots with a heel and a smooth, quite narrow sole.",
+      "deterministic": true,
+      "tokens": 18,
+      "asr_seconds": [
+        0.5098601000063354,
+        0.5526630000094883,
+        0.530515699996613
+      ],
+      "asr_seconds_mean": 0.5310129333374789,
+      "asr_seconds_std": 0.02140578176372982,
+      "encoder_seconds_mean": 0.221244566666428,
+      "wer": 0.06666666666666667,
+      "translations": {
+        "es": "En primer lugar, la mayoría de los jinetes llevan botas de montar con un talón y una suela lisa, bastante estrecha.",
+        "fr": "Tout d'abord, la plupart des cavaliers portant des bottes d'équitation avec un talon et une semelle lisse et assez étroite.",
+        "de": "Zuerst tragen die meisten Reiter Reitschuhe mit einem Absatz und einer glatten, recht schmalen Sohle."
+      },
+      "chrf_pp": {
+        "es": 74.95773585518735,
+        "fr": 85.72871833545645,
+        "de": 79.71227699861299
+      }
+    },
+    {
+      "id": "fleurs-test-1742",
+      "audio_seconds": 7.02,
+      "reference_english": "Hong Kong Island gives the territory of Hong Kong its name and is the place that many tourists regard as the main focus.",
+      "hypothesis": "Hong Kong Island gives the territory of Hong Kong its name and is a place that many tourists regard as the main focus.",
+      "deterministic": true,
+      "tokens": 24,
+      "asr_seconds": [
+        0.8361249000008684,
+        0.8293430999910925,
+        0.8347453000023961
+      ],
+      "asr_seconds_mean": 0.8334044333314523,
+      "asr_seconds_std": 0.0035842217307366806,
+      "encoder_seconds_mean": 0.22284586666501127,
+      "wer": 0.043478260869565216,
+      "translations": {
+        "es": "La isla de Hong Kong da nombre al territorio de Hong Kong y es un lugar que muchos turistas consideran como el foco principal.",
+        "fr": "Hong Kong Island donne son nom au territoire de Hong Kong et est un lieu que beaucoup de touristes considèrent comme le principal centre d'intérêt.",
+        "de": "Hong Kong Island gibt dem Gebiet von Hong Kong seinen Namen und ist ein Ort, den viele Touristen als Hauptfokus betrachten."
+      },
+      "chrf_pp": {
+        "es": 44.94152343632156,
+        "fr": 66.56453391195537,
+        "de": 38.64937207336709
+      }
+    },
+    {
+      "id": "fleurs-test-1977",
+      "audio_seconds": 6.6,
+      "reference_english": "Prides are made up of one to three related adult males, along with as many as thirty females and cubs.",
+      "hypothesis": "Prides are made up of one to three related adult males along with as many as 30 females and cubs.",
+      "deterministic": true,
+      "tokens": 23,
+      "asr_seconds": [
+        0.783277900001849,
+        0.7910876000096323,
+        0.790611499993247
+      ],
+      "asr_seconds_mean": 0.7883256666682428,
+      "asr_seconds_std": 0.004377970882174441,
+      "encoder_seconds_mean": 0.22365940000357418,
+      "wer": 0.0,
+      "translations": {
+        "es": "Los pridos se componen de uno a tres machos adultos relacionados junto con hasta 30 hembras y cachorros.",
+        "fr": "Les prides sont composées d'un à trois mâles adultes apparentés ainsi que de 30 femelles et petits.",
+        "de": "Prides bestehen aus ein bis drei verwandten erwachsenen Männchen zusammen mit bis zu 30 Weibchen und Jungen."
+      },
+      "chrf_pp": {
+        "es": 37.74711823252424,
+        "fr": 58.925805747466676,
+        "de": 73.36540777226355
+      }
+    },
+    {
+      "id": "fleurs-test-1967",
+      "audio_seconds": 9.72,
+      "reference_english": "Layton had asked for changes to the conservatives' environmental bill during the meeting with the PM, asking for a \"thorough and complete rewriting\" of the Conservative party's environmental bill.",
+      "hypothesis": "Layton had asked for changes to the Conservatives' Environmental Bill during the meeting with the PM, asking for a thorough and complete rewriting of the Conservatives' party environmental bill.",
+      "deterministic": true,
+      "tokens": 37,
+      "asr_seconds": [
+        1.5812698999943677,
+        1.5132989999983693,
+        1.57335079999757
+      ],
+      "asr_seconds_mean": 1.5559732333301024,
+      "asr_seconds_std": 0.03716847695330304,
+      "encoder_seconds_mean": 0.2536791999979566,
+      "wer": 0.06666666666666667,
+      "translations": {
+        "es": "Layton había pedido cambios a la Ley Ambiental de los Conservadores durante la reunión con el Primer Ministro, pidiendo una reescritura completa y completa de la ley ambiental del partido Conservadores.",
+        "fr": "Layton avait demandé des modifications au projet de loi sur l'environnement des conservateurs lors de la réunion avec le PM, demandant une révision complète et complète du projet de loi sur l'environnement du parti conservateur.",
+        "de": "Layton hatte während des Treffens mit dem Premierminister um Änderungen des Conservatives' Environmental Bill gebeten und eine gründliche und vollständige Neufassung des Conservatives' Party Environmental Bill gefordert."
+      },
+      "chrf_pp": {
+        "es": 45.769959348953904,
+        "fr": 66.36560343408503,
+        "de": 58.651487705862614
+      }
+    },
+    {
+      "id": "fleurs-test-1975",
+      "audio_seconds": 9.76,
+      "reference_english": "Vatican City's population is around 800. It is the smallest independent country in the world and the country with the lowest population.",
+      "hypothesis": "Vatican City population is around 800. It is the smallest independent country in the world and the country with the lowest population.",
+      "deterministic": true,
+      "tokens": 24,
+      "asr_seconds": [
+        1.120676899998216,
+        0.8777436999953352,
+        0.9895213000127114
+      ],
+      "asr_seconds_mean": 0.9959806333354209,
+      "asr_seconds_std": 0.12159534183569827,
+      "encoder_seconds_mean": 0.23130210000575366,
+      "wer": 0.043478260869565216,
+      "translations": {
+        "es": "La población de la Ciudad del Vaticano es de alrededor de 800 habitantes. Es el país independiente más pequeño del mundo y el país con la población más baja.",
+        "fr": "La population de la Cité du Vatican est d'environ 800 habitants. C'est le plus petit pays indépendant au monde et le pays avec la population la plus faible.",
+        "de": "Die Bevölkerung der Vatikanstadt beträgt rund 800. Es ist das kleinste unabhängige Land der Welt und das Land mit der niedrigsten Bevölkerung."
+      },
+      "chrf_pp": {
+        "es": 69.4857019772021,
+        "fr": 65.56822127450164,
+        "de": 59.29204864900542
+      }
+    },
+    {
+      "id": "fleurs-test-1871",
+      "audio_seconds": 6.02,
+      "reference_english": "In the warm climate of the Middle East, the house was not so important.",
+      "hypothesis": "In the warm climate of the Middle East, the house was not so important.",
+      "deterministic": true,
+      "tokens": 16,
+      "asr_seconds": [
+        0.682795000000624,
+        0.7240440999885323,
+        0.586837499999092
+      ],
+      "asr_seconds_mean": 0.6645588666627494,
+      "asr_seconds_std": 0.07039765755693242,
+      "encoder_seconds_mean": 0.2245179333355433,
+      "wer": 0.0,
+      "translations": {
+        "es": "En el clima cálido de Oriente Medio, la casa no era tan importante.",
+        "fr": "Dans le climat chaud du Moyen-Orient, la maison n'était pas si importante.",
+        "de": "Im warmen Klima des Nahen Ostens war das Haus nicht so wichtig."
+      },
+      "chrf_pp": {
+        "es": 56.63440021274976,
+        "fr": 100.0,
+        "de": 35.70319220348944
+      }
+    },
+    {
+      "id": "fleurs-test-1770",
+      "audio_seconds": 4.38,
+      "reference_english": "This seems sensible, because the Earth doesn't feel as if it's moving, does it?",
+      "hypothesis": "This seems sensible because the earth doesn't feel us if it's moving, does it?",
+      "deterministic": true,
+      "tokens": 18,
+      "asr_seconds": [
+        0.6741597000072943,
+        0.6467008000036003,
+        0.5862973000039347
+      ],
+      "asr_seconds_mean": 0.6357192666716097,
+      "asr_seconds_std": 0.04494881410369809,
+      "encoder_seconds_mean": 0.22281396666464084,
+      "wer": 0.0625,
+      "translations": {
+        "es": "Esto parece sensato porque la tierra no nos siente si se mueve, ¿verdad?",
+        "fr": "Cela semble raisonnable parce que la terre ne nous sent pas si elle bouge, n'est-ce pas ?",
+        "de": "Das erscheint vernünftig, weil die Erde uns nicht fühlt, wenn sie sich bewegt, oder?"
+      },
+      "chrf_pp": {
+        "es": 30.36500446116081,
+        "fr": 53.27215739961102,
+        "de": 54.99068577910427
+      }
+    },
+    {
+      "id": "fleurs-test-1819",
+      "audio_seconds": 12.94,
+      "reference_english": "Ancient China had a unique way of showing different time periods; each stage of China or each family that was in power was a distinctive dynasty.",
+      "hypothesis": "Ancient China had a unique way of showing different time periods. Each stage of China or each family that was in power was a distinctive dynasty.",
+      "deterministic": true,
+      "tokens": 28,
+      "asr_seconds": [
+        0.7921812000131467,
+        0.6850135999993654,
+        0.7063112000032561
+      ],
+      "asr_seconds_mean": 0.7278353333385894,
+      "asr_seconds_std": 0.05673349857056554,
+      "encoder_seconds_mean": 0.23370006666906798,
+      "wer": 0.0,
+      "translations": {
+        "es": "La China antigua tenía una manera única de mostrar diferentes períodos de tiempo.Cada etapa de China o cada familia que estaba en el poder era una dinastía distintiva.",
+        "fr": "La Chine antique avait une façon unique de montrer des périodes différentes. Chaque étape de la Chine ou de chaque famille qui était au pouvoir était une dynastie distinctive.",
+        "de": "Das alte China hatte eine einzigartige Art, unterschiedliche Zeiträume zu zeigen. Jede Stufe Chinas oder jede Familie, die an der Macht war, war eine unverwechselbare Dynastie."
+      },
+      "chrf_pp": {
+        "es": 65.75456419340469,
+        "fr": 79.23196784324034,
+        "de": 65.98898108250052
+      }
+    },
+    {
+      "id": "fleurs-test-1816",
+      "audio_seconds": 9.24,
+      "reference_english": "Duvall, who is married with two adult children, did not leave a big impression on Miller, to whom the story was related.",
+      "hypothesis": "Duvall, who is married to two adult children, did not leave a big impression on Miller, to whom the story was related.",
+      "deterministic": true,
+      "tokens": 28,
+      "asr_seconds": [
+        1.035631499995361,
+        0.991092900003423,
+        1.0377493999985745
+      ],
+      "asr_seconds_mean": 1.0214912666657863,
+      "asr_seconds_std": 0.026347047214261204,
+      "encoder_seconds_mean": 0.22690153332951013,
+      "wer": 0.045454545454545456,
+      "translations": {
+        "es": "Duvall, que está casado con dos hijos adultos, no dejó una gran impresión en Miller, con quien la historia estaba relacionada.",
+        "fr": "Duvall, qui est marié à deux enfants adultes, n'a pas laissé une grande impression sur Miller, à qui l'histoire était liée.",
+        "de": "Duvall, der mit zwei erwachsenen Kindern verheiratet ist, hinterließ keinen großen Eindruck auf Miller, mit dem die Geschichte verwandt war."
+      },
+      "chrf_pp": {
+        "es": 57.80610298416735,
+        "fr": 61.526511876510995,
+        "de": 61.84715400113748
+      }
+    },
+    {
+      "id": "fleurs-test-1901",
+      "audio_seconds": 13.48,
+      "reference_english": "Although AI has a strong connotation of science fiction, AI forms a very important branch of computer science, dealing with behavior, learning and intelligent adaptation in a machine.",
+      "hypothesis": "Although AI has a strong connotation in science fiction, AI forms a very important branch of computer science, dealing with behavior learning and intelligent adaptation in a machine.",
+      "deterministic": true,
+      "tokens": 32,
+      "asr_seconds": [
+        0.9847503999917535,
+        0.9431820000027074,
+        1.045497200000682
+      ],
+      "asr_seconds_mean": 0.991143199998381,
+      "asr_seconds_std": 0.05145630142752134,
+      "encoder_seconds_mean": 0.22757826666444694,
+      "wer": 0.03571428571428571,
+      "translations": {
+        "es": "Aunque la IA tiene una fuerte connotación en la ciencia ficción, la IA forma una rama muy importante de la informática, tratando con el aprendizaje del comportamiento y la adaptación inteligente en una máquina.",
+        "fr": "Bien que l'IA ait une forte connotation dans la science-fiction, l'IA constitue une branche très importante de l'informatique, traitant de l'apprentissage du comportement et de l'adaptation intelligente dans une machine.",
+        "de": "Obwohl KI eine starke Konnotation in Science-Fiction hat, bildet KI einen sehr wichtigen Zweig der Informatik, der sich mit Verhaltenslernen und intelligenter Anpassung in einer Maschine beschäftigt."
+      },
+      "chrf_pp": {
+        "es": 52.34599337987369,
+        "fr": 49.22112382726416,
+        "de": 49.65631750976367
+      }
+    },
+    {
+      "id": "fleurs-test-1826",
+      "audio_seconds": 6.24,
+      "reference_english": "After the accident occurred, Gibson was transported to a hospital but died shortly afterwards.",
+      "hypothesis": "After the accident occurred, Gibson was transported to a hospital but died shortly afterwards.",
+      "deterministic": true,
+      "tokens": 16,
+      "asr_seconds": [
+        0.7917937000020174,
+        0.7141028999903938,
+        0.6982514999981504
+      ],
+      "asr_seconds_mean": 0.7347160333301872,
+      "asr_seconds_std": 0.05006207891162674,
+      "encoder_seconds_mean": 0.23545656666586487,
+      "wer": 0.0,
+      "translations": {
+        "es": "Después del accidente, Gibson fue transportado a un hospital, pero murió poco después.",
+        "fr": "Après l'accident, Gibson a été transporté à l'hôpital mais est mort peu de temps après.",
+        "de": "Nach dem Unfall wurde Gibson in ein Krankenhaus gebracht, starb aber kurz darauf."
+      },
+      "chrf_pp": {
+        "es": 56.04100691358599,
+        "fr": 51.51923875969345,
+        "de": 79.80284413138743
+      }
+    },
+    {
+      "id": "fleurs-test-1820",
+      "audio_seconds": 5.52,
+      "reference_english": "People now write messages on computer screens, never having to come close to a sharpener.",
+      "hypothesis": "People now write messages on computer screens never having to come close to a sharpener.",
+      "deterministic": true,
+      "tokens": 17,
+      "asr_seconds": [
+        0.7972098000027472,
+        0.6536405999941053,
+        0.7328707999986364
+      ],
+      "asr_seconds_mean": 0.7279070666651629,
+      "asr_seconds_std": 0.07191319617590873,
+      "encoder_seconds_mean": 0.224938766657336,
+      "wer": 0.0,
+      "translations": {
+        "es": "La gente ahora escribe mensajes en las pantallas de la computadora que nunca tienen que acercarse a un afilador.",
+        "fr": "Les gens écrivent maintenant des messages sur les écrans d'ordinateur n'ayant jamais à se rapprocher d'un aiguiseur.",
+        "de": "Die Leute schreiben jetzt Nachrichten auf Computerbildschirmen, die nie nahe an einen Schärfer kommen müssen."
+      },
+      "chrf_pp": {
+        "es": 39.71129304261765,
+        "fr": 66.45335351330164,
+        "de": 50.61120945463667
+      }
+    },
+    {
+      "id": "fleurs-test-1899",
+      "audio_seconds": 11.28,
+      "reference_english": "Muhammad was deeply interested in matters beyond this mundane life. He used to frequent a cave that became known as “Hira‘” on the Mountain of “Noor” (light) for contemplation.",
+      "hypothesis": "Muhammad was deeply interested in matters beyond this mundane life. He used to frequent a cave that became known as Hira on the mountain of Nur, light for contemplation.",
+      "deterministic": true,
+      "tokens": 34,
+      "asr_seconds": [
+        1.1407770000078017,
+        1.2144932000082918,
+        1.1825836999923922
+      ],
+      "asr_seconds_mean": 1.179284633336162,
+      "asr_seconds_std": 0.03696866803429292,
+      "encoder_seconds_mean": 0.24070243333214117,
+      "wer": 0.07142857142857142,
+      "translations": {
+        "es": "Muhammad estaba profundamente interesado en asuntos más allá de esta vida mundana. Solía frecuentar una cueva que se conocía como Hira en la montaña de Nur, luz para la contemplación.",
+        "fr": "Muhammad s'intéressait beaucoup aux choses au-delà de cette vie mondaine. Il fréquentait une grotte connue sous le nom de Hira sur la montagne de Nur, lumière pour la contemplation.",
+        "de": "Muhammad interessierte sich sehr für Dinge, die über dieses weltliche Leben hinausgingen. Er pflegte eine Höhle zu besuchen, die als Hira auf dem Berg Nur bekannt wurde, Licht für Kontemplation."
+      },
+      "chrf_pp": {
+        "es": 56.56708818668375,
+        "fr": 48.27593880356359,
+        "de": 52.06723205686704
+      }
+    },
+    {
+      "id": "fleurs-test-1874",
+      "audio_seconds": 7.74,
+      "reference_english": "Some people thought he was right but many people believed the opposite; that the Solar System moved around the Earth, including the Sun (and even the other stars).",
+      "hypothesis": "Some people thought he was right, but many people believe the opposite, that the solar system moved around the Earth, including the Sun and even the other stars.",
+      "deterministic": true,
+      "tokens": 32,
+      "asr_seconds": [
+        1.439352899993537,
+        1.2869443000090541,
+        1.2730833999958122
+      ],
+      "asr_seconds_mean": 1.3331268666661344,
+      "asr_seconds_std": 0.09225512860892938,
+      "encoder_seconds_mean": 0.23201629999675788,
+      "wer": 0.2608695652173913,
+      "translations": {
+        "es": "Algunas personas pensaban que tenía razón, pero muchas personas creen lo contrario, que el sistema solar se movía alrededor de la Tierra, incluyendo el Sol e incluso las otras estrellas.",
+        "fr": "Certaines personnes pensaient qu'il avait raison, mais beaucoup croient le contraire, que le système solaire se déplaçait autour de la Terre, y compris le Soleil et même les autres étoiles.",
+        "de": "Einige Leute dachten, er habe recht, aber viele Menschen glauben das Gegenteil, dass sich das Sonnensystem um die Erde bewegte, einschließlich der Sonne und sogar den anderen Sternen."
+      },
+      "chrf_pp": {
+        "es": 47.70580941852956,
+        "fr": 83.49636244869887,
+        "de": 64.05577322672325
+      }
+    },
+    {
+      "id": "fleurs-test-1664",
+      "audio_seconds": 5.4,
+      "reference_english": "Swirl the two dry powders together and then, with clean wet hands, squeeze them into a ball.",
+      "hypothesis": "Swirl the two dry powders together and then with clean wet hands squeeze them into a ball.",
+      "deterministic": true,
+      "tokens": 20,
+      "asr_seconds": [
+        1.037316699992516,
+        0.926615699994727,
+        0.9625746999954572
+      ],
+      "asr_seconds_mean": 0.9755023666609001,
+      "asr_seconds_std": 0.05647141997672119,
+      "encoder_seconds_mean": 0.24082950000107908,
+      "wer": 0.0,
+      "translations": {
+        "es": "Remolino de los dos polvos secos juntos y luego con las manos mojadas limpias exprimirlos en una bola.",
+        "fr": "Tourner les deux poudres sèches ensemble, puis avec les mains propres mouillées les presser dans une boule.",
+        "de": "Die beiden trockenen Pulver zusammenwirbeln und dann mit sauberen nassen Händen in einen Ball pressen."
+      },
+      "chrf_pp": {
+        "es": 40.84890171750072,
+        "fr": 65.58749753501483,
+        "de": 44.75471389955354
+      }
+    },
+    {
+      "id": "fleurs-test-1903",
+      "audio_seconds": 9.18,
+      "reference_english": "When all available resources are effectively used across the functional departments of an organization, creativity and ingenuity can transpire.",
+      "hypothesis": "When all available resources are effectively used across the functional departments of an organization, creativity and ingenuity can transpire.",
+      "deterministic": true,
+      "tokens": 23,
+      "asr_seconds": [
+        0.8091801999980817,
+        0.7622258000046713,
+        0.6701863000052981
+      ],
+      "asr_seconds_mean": 0.7471974333360171,
+      "asr_seconds_std": 0.07070512649268523,
+      "encoder_seconds_mean": 0.2372462333344932,
+      "wer": 0.0,
+      "translations": {
+        "es": "Cuando todos los recursos disponibles se utilizan eficazmente en los departamentos funcionales de una organización, la creatividad y el ingenio pueden transpirar.",
+        "fr": "Lorsque toutes les ressources disponibles sont utilisées efficacement dans les départements fonctionnels d'une organisation, la créativité et l'ingéniosité peuvent transparaître.",
+        "de": "Wenn alle verfügbaren Ressourcen effektiv in den funktionalen Abteilungen einer Organisation eingesetzt werden, können Kreativität und Einfallsreichtum transpirieren."
+      },
+      "chrf_pp": {
+        "es": 61.18702484816565,
+        "fr": 83.69514228914589,
+        "de": 72.62737869029387
+      }
+    },
+    {
+      "id": "fleurs-test-1803",
+      "audio_seconds": 8.04,
+      "reference_english": "The moisture on your hands will react with the outer layers, which will feel funny and form a sort of shell.",
+      "hypothesis": "The moisture on your hands will react with the outer layers which will feel funny and form a sort of shell.",
+      "deterministic": true,
+      "tokens": 22,
+      "asr_seconds": [
+        0.8310422000067774,
+        0.7797151999984635,
+        0.7167895999882603
+      ],
+      "asr_seconds_mean": 0.7758489999978337,
+      "asr_seconds_std": 0.05722433730137437,
+      "encoder_seconds_mean": 0.24344453333954638,
+      "wer": 0.0,
+      "translations": {
+        "es": "La humedad en tus manos reaccionará con las capas externas que se sentirán divertidas y formarán una especie de caparazón.",
+        "fr": "L'humidité sur vos mains réagira avec les couches extérieures qui se sentiront drôles et formeront une sorte de coquille.",
+        "de": "Die Feuchtigkeit an den Händen wird mit den äußeren Schichten reagieren, die sich lustig anfühlen und eine Art Muschel bilden."
+      },
+      "chrf_pp": {
+        "es": 57.551469044120616,
+        "fr": 60.13078383588155,
+        "de": 55.08704991043252
+      }
+    }
+  ]
+}
