@@ -39,7 +39,24 @@ def main():
     rating.add_argument("--per-language", type=int, default=20)
     summary = sub.add_parser("rating-summary", help="Average the filled-in human rating CSV")
     summary.add_argument("csv", type=Path)
+    google = sub.add_parser("compare-google", help="Score our translations against Google Cloud Translation")
+    google.add_argument("report", type=Path, help="evaluation JSON from `live-translate evaluate`")
+    google.add_argument("--languages", nargs="+", choices=["es", "fr", "de"], default=["es", "fr", "de"])
+    google.add_argument("--output", type=Path, default=Path("outputs/google-comparison.json"))
+    google.add_argument("--cache", type=Path, default=Path("outputs/google-cache.json"),
+                        help="stores Google's answers so a rerun makes no new API calls")
+    google.add_argument("--comet", action="store_true")
     args = parser.parse_args()
+    if args.command == "compare-google":
+        from . import comparison
+        result = comparison.compare(json.loads(args.report.read_text()),
+                                    comparison.GoogleTranslator(cache_path=args.cache), args.languages,
+                                    comparison.load_comet() if args.comet else None)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+        print(comparison.markdown_table(result))
+        print("Saved:", args.output)
+        return
     if args.command in {"report", "rating-sheet", "rating-summary"}:
         from . import reporting
         if args.command == "report":

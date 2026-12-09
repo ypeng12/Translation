@@ -39,6 +39,7 @@ The sample menu includes an offer of help (4 s), a hawk in pursuit (4 s), a ques
 | Use Apple Metal on a supported Mac | `live-translate --device mps web` |
 | Load a glossary of English names and aliases | `live-translate --glossary configs/glossary.example.json web` |
 | Try the Gradio interface on port 7860 | `live-translate ui` |
+| Score our translations against Google Cloud Translation (needs `GOOGLE_API_KEY`; add `--comet` for COMET) | `live-translate compare-google outputs/evaluation.json` |
 | Compare a larger English recognizer | `live-translate --asr-model openai/whisper-small.en web` |
 
 Automatic device selection uses CUDA when available and otherwise uses the CPU. The local web server binds to `127.0.0.1:8000` by default. Use `live-translate web --host 0.0.0.0 --port 8000` to serve it on a network.

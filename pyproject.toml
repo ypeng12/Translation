@@ -11,7 +11,7 @@ dependencies = [
   "torch>=2.2", "transformers>=4.45,<4.50", "numpy>=1.24,<2", "scipy>=1.10",
   "sentencepiece>=0.2,<0.2.2", "sacremoses>=0.1", "silero-vad>=5,<7",
   "gradio>=5.20,<6", "soundfile>=0.12", "sacrebleu>=2.4,<3", "jiwer>=3,<5",
-  "fastapi>=0.115,<1", "uvicorn>=0.30", "python-multipart>=0.0.18",
+  "fastapi>=0.115,<1", "uvicorn>=0.30", "python-multipart>=0.0.18", "httpx>=0.27,<1",
 ]
 
 [project.optional-dependencies]
